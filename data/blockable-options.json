@@ -1,0 +1,22 @@
+[
+  {
+    "id": "vegan",
+    "jpLabel": "ヴィーガン（完全菜食）"
+  },
+  {
+    "id": "halal",
+    "jpLabel": "ハラル（厳格対応）"
+  },
+  {
+    "id": "gluten_free",
+    "jpLabel": "グルテンフリー（醤油不可）"
+  },
+  {
+    "id": "veg_nodashi",
+    "jpLabel": "鰹出汁不可のベジタリアン"
+  },
+  {
+    "id": "lacto_veg",
+    "jpLabel": "ラクト・ベジタリアン"
+  }
+]

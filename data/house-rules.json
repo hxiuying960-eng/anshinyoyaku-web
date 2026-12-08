@@ -1,0 +1,47 @@
+[
+  {
+    "id": "otoshi",
+    "jpShort": "お通し代(500円)",
+    "jpLabel": "お通し代あり（500円／名）",
+    "ko": "오토시(기본 안주/자릿세) 1인 500엔이 부과됩니다.",
+    "zh-TW": "每人將酌收 500 日圓餐前小菜費（お通し／席料）。",
+    "en": "A traditional Japanese table charge / appetizer (Otoshi) of 500 JPY per person applies.",
+    "zh-CN": "每人将收取 500 日元餐前小菜费（お通し／席料）。"
+  },
+  {
+    "id": "one_drink",
+    "jpShort": "1ドリンク制",
+    "jpLabel": "ワンドリンク制（1名1杯以上）",
+    "ko": "1인 1음료(소프트드링크 포함) 주문이 필수입니다.",
+    "zh-TW": "每人低消為至少點一杯飲品（含無酒精飲料）。",
+    "en": "One drink minimum per guest is required (non-alcoholic drinks included).",
+    "zh-CN": "每人需至少点一杯饮品（含软饮）。"
+  },
+  {
+    "id": "cash_only",
+    "jpShort": "現金のみ",
+    "jpLabel": "お支払いは現金のみ",
+    "ko": "결제는 현금(엔화)만 가능합니다. 신용카드는 사용할 수 없습니다.",
+    "zh-TW": "本店僅接受日圓現金結帳，恕不接受信用卡。",
+    "en": "Cash only (JPY). Credit cards and mobile payments are not accepted.",
+    "zh-CN": "本店仅接受日元现金结账，暂不支持刷卡。"
+  },
+  {
+    "id": "two_hours",
+    "jpShort": "2時間制",
+    "jpLabel": "お席は2時間制",
+    "ko": "혼잡 시 좌석 이용 시간은 2시간으로 제한됩니다.",
+    "zh-TW": "用餐時間限制為 2 小時。",
+    "en": "Seating is limited to 2 hours.",
+    "zh-CN": "用餐时间限制为 2 小时。"
+  },
+  {
+    "id": "no_stroller",
+    "jpShort": "ベビーカー不可",
+    "jpLabel": "店内狭小のためベビーカー不可",
+    "ko": "매장이 협소하여 유모차 반입이 어렵습니다.",
+    "zh-TW": "因店內空間狹小，恕無法攜帶嬰兒車入內。",
+    "en": "Due to limited space, strollers cannot be accommodated inside.",
+    "zh-CN": "因店内空间有限，暂无法推婴儿车入内。"
+  }
+]

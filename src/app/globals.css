@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root {
+  --washi: #f7f5f0;
+  --paper: #ffffff;
+  --sumi: #22201e;
+  --muted: #6e685f;
+  --line: #e2ddd3;
+  --enji: #9b2c2c;
+}
+
+body {
+  background-color: var(--washi);
+  color: var(--sumi);
+  font-family: "Noto Sans JP", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  body {
+    background-color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
