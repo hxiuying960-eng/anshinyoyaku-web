@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const APP_URL =
-  process.env.NEXT_PUBLIC_APP_URL || "https://anshinyoyaku-web.netlify.app";
+  process.env.NEXT_PUBLIC_APP_URL || "https://anshinyoyaku-web.onrender.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     canonical: APP_URL,
   },
   verification: {
-    google: "8de6wr9PdkL_0TVInL4-r2uLBExHy-H6U-Ge0SrSbmA",
+    google: "MMIjOkoHYrqJn_KOE3edleK_JTZErtfhaXZZMlrAep0",
   },
 };
 
