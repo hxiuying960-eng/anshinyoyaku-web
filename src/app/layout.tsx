@@ -33,6 +33,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: APP_URL,
   },
+  verification: {
+    google: "8de6wr9PdkL_0TVInL4-r2uLBExHy-H6U-Ge0SrSbmA",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
