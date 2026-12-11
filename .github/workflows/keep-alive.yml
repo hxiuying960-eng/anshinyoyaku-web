@@ -1,0 +1,13 @@
+name: Keep Render Alive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping anshinyoyaku-web on Render
+        run: curl -fsS "https://anshinyoyaku-web.onrender.com/line-demo" > /dev/null
