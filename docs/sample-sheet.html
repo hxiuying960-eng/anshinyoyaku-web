@@ -6,29 +6,29 @@
   <title>宿泊ルール4言語案内シート（A4サンプル）｜安心予約サポート</title>
   <style>
     :root {
-      --washi: #f7f5f0;
+      --desk: #e9e9ec;
       --paper: #ffffff;
-      --sumi: #22201e;
-      --muted: #6e685f;
-      --line: #e2ddd3;
-      --enji: #9b2c2c;
+      --ink: #1a1a1a;
+      --muted: #6b6b6b;
+      --line: #d4d4d4;
+      --accent: #9b2c2c;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 20px 12px 48px;
-      background: var(--washi);
-      color: var(--sumi);
+      padding: 24px 12px 48px;
+      background: var(--desk);
+      color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
-      line-height: 1.5;
+      line-height: 1.45;
     }
     .toolbar {
       max-width: 794px;
-      margin: 0 auto 14px;
-      background: #22201e;
+      margin: 0 auto 16px;
+      background: #1a1a1a;
       color: #fff;
       padding: 12px 16px;
-      border-radius: 10px;
+      border-radius: 8px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -37,10 +37,10 @@
       font-size: 13px;
     }
     .toolbar button {
-      background: var(--enji);
+      background: var(--accent);
       color: #fff;
       border: none;
-      border-radius: 7px;
+      border-radius: 6px;
       padding: 8px 14px;
       font-size: 12px;
       font-weight: 700;
@@ -51,108 +51,119 @@
       max-width: 794px;
       margin: 0 auto;
       background: var(--paper);
-      border: 1.5px solid #d8d2c7;
-      border-radius: 6px;
-      padding: 32px 34px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      border: 1px solid #bdbdbd;
+      padding: 36px 40px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
     }
     .sample-stamp {
       position: absolute;
-      top: 18px;
-      right: 22px;
-      border: 2px solid var(--enji);
-      color: var(--enji);
+      top: 22px;
+      right: 28px;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
       font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      padding: 4px 10px;
-      border-radius: 4px;
-      transform: rotate(3deg);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      padding: 3px 9px;
+      border-radius: 3px;
     }
     .header {
-      border-bottom: 2px solid var(--sumi);
-      padding-bottom: 14px;
+      border-top: 4px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 12px 0 12px;
       margin-bottom: 18px;
     }
     .kicker {
       font-size: 11px;
       font-weight: 700;
-      color: var(--enji);
+      color: var(--accent);
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
     h1 {
-      margin: 4px 0 4px;
+      margin: 4px 0 2px;
       font-size: 22px;
-      line-height: 1.3;
+      line-height: 1.25;
     }
     .sub-jp {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
     }
     .rule-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
     .rule {
-      background: #faf8f5;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 12px 14px;
-    }
-    .rule-head {
       display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 6px;
-      margin-bottom: 8px;
-    }
-    .rule-en {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--sumi);
-    }
-    .rule-jp-tag {
-      font-size: 11px;
-      color: var(--muted);
-      background: #fff;
+      align-items: flex-start;
+      gap: 14px;
       border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 1px 7px;
-      white-space: nowrap;
+      border-radius: 6px;
+      padding: 11px 14px;
+      background: #ffffff;
+    }
+    .icon-box {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .icon-box svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .rule-body { flex: 1; min-width: 0; }
+    .rule-en {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
     }
     .langs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      font-size: 11.5px;
+      gap: 8px;
+      font-size: 12px;
+      color: #2b2b2b;
+      margin-bottom: 4px;
     }
     .lang-tag {
       font-weight: 700;
-      color: var(--enji);
-      margin-right: 4px;
+      color: var(--accent);
+      margin-right: 3px;
+    }
+    .rule-jp {
+      font-size: 10.5px;
+      color: var(--muted);
     }
     .note-box {
-      margin-top: 16px;
-      padding: 10px 14px;
-      border-left: 3px solid var(--enji);
-      background: #fdf6f6;
+      margin-top: 14px;
+      padding: 9px 12px;
+      border: 1px dashed #999;
+      border-left: 3px solid var(--accent);
       font-size: 11.5px;
-      color: var(--sumi);
+      color: var(--ink);
     }
     .footer {
-      margin-top: 20px;
-      padding-top: 14px;
+      margin-top: 16px;
+      padding-top: 10px;
       border-top: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px;
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
     }
     .operator {
@@ -160,36 +171,33 @@
       margin: 18px auto 0;
       background: #fff;
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 16px 20px;
-      font-size: 12px;
+      font-size: 13px;
       color: var(--muted);
     }
     .operator h2 {
-      margin: 0 0 8px;
-      font-size: 13px;
-      color: var(--sumi);
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--ink);
     }
-    .operator a {
-      color: var(--enji);
-      font-weight: 600;
-    }
+    .operator a { color: var(--accent); font-weight: 600; }
     @media (max-width: 640px) {
       .sheet { padding: 20px 16px; }
-      .langs { grid-template-columns: 1fr; gap: 5px; }
-      .sample-stamp { position: static; display: inline-block; margin-bottom: 8px; transform: none; }
+      .langs { grid-template-columns: 1fr; gap: 4px; }
+      .sample-stamp { position: static; display: inline-block; margin-bottom: 8px; }
     }
     @media print {
       @page { size: A4 portrait; margin: 10mm; }
       body { background: #fff; padding: 0; }
       .toolbar, .operator { display: none !important; }
-      .sheet { border: 1.5px solid #222; box-shadow: none; padding: 18px 22px; max-width: 100%; }
+      .sheet { border: none; box-shadow: none; padding: 0; max-width: 100%; }
     }
   </style>
 </head>
 <body>
   <div class="toolbar">
-    <span><strong>完成イメージ（A4・1枚サンプル）</strong>｜施設名・時間・ルールは貴施設に合わせて調整します</span>
+    <span><strong>完成イメージ（A4・モノクロ印刷対応）</strong>｜施設名・時間・ルールは貴施設に合わせて調整します</span>
     <button type="button" onclick="window.print()">A4印刷 / PDF保存を試す</button>
   </div>
 
@@ -203,62 +211,77 @@
 
     <section class="rule-list">
       <article class="rule">
-        <div class="rule-head">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <div class="rule-body">
           <div class="rule-en">1. Check-in: 15:00–21:00 / Check-out: by 10:00 (Luggage storage available)</div>
-          <span class="rule-jp-tag">日本語確認：チェックイン・アウト／荷物預かり</span>
-        </div>
-        <div class="langs">
-          <div><span class="lang-tag">[한국어]</span>체크인 15:00~21:00 / 체크아웃 10:00까지 (짐 보관 가능)</div>
-          <div><span class="lang-tag">[繁體]</span>入住 15:00–21:00／退房 10:00 前（可寄放行李）</div>
-          <div><span class="lang-tag">[简体]</span>入住 15:00–21:00／退房 10:00 前（可寄存行李）</div>
+          <div class="langs">
+            <div><span class="lang-tag">[한국어]</span>체크인 15:00~21:00 / 체크아웃 10:00까지 (짐 보관 가능)</div>
+            <div><span class="lang-tag">[繁體]</span>入住 15:00–21:00／退房 10:00 前（可寄放行李）</div>
+            <div><span class="lang-tag">[简体]</span>入住 15:00–21:00／退房 10:00 前（可寄存行李）</div>
+          </div>
+          <div class="rule-jp">日本語確認：チェックイン・アウト／荷物預かり</div>
         </div>
       </article>
 
       <article class="rule">
-        <div class="rule-head">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 16v2h16v-2c0-2-3-3-6-3l-2-5H7l-1 4c-1.5.5-2 2-2 4z"/><path d="M3 3l18 18"/></svg>
+        </div>
+        <div class="rule-body">
           <div class="rule-en">2. Please remove your shoes at the entrance. No outdoor shoes inside.</div>
-          <span class="rule-jp-tag">日本語確認：玄関での土足厳禁</span>
-        </div>
-        <div class="langs">
-          <div><span class="lang-tag">[한국어]</span>현관에서 신발을 벗어 주세요. 실내는 신발 착용 금지입니다.</div>
-          <div><span class="lang-tag">[繁體]</span>請於玄關脫鞋，室內請勿穿著外出鞋。</div>
-          <div><span class="lang-tag">[简体]</span>请在玄关脱鞋，室内请勿穿外出鞋。</div>
+          <div class="langs">
+            <div><span class="lang-tag">[한국어]</span>현관에서 신발을 벗어 주세요. 실내는 신발 착용 금지입니다.</div>
+            <div><span class="lang-tag">[繁體]</span>請於玄關脫鞋，室內請勿穿著外出鞋。</div>
+            <div><span class="lang-tag">[简体]</span>请在玄关脱鞋，室内请勿穿外出鞋。</div>
+          </div>
+          <div class="rule-jp">日本語確認：玄関での土足厳禁</div>
         </div>
       </article>
 
       <article class="rule">
-        <div class="rule-head">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/></svg>
+        </div>
+        <div class="rule-body">
           <div class="rule-en">3. Quiet hours are from 22:00 to 07:00. Please keep voices and phone calls low.</div>
-          <span class="rule-jp-tag">日本語確認：22時以降の静粛時間</span>
-        </div>
-        <div class="langs">
-          <div><span class="lang-tag">[한국어]</span>22:00~07:00는 정숙 시간입니다. 대화와 통화는 조용히 부탁드립니다.</div>
-          <div><span class="lang-tag">[繁體]</span>22:00–07:00 為夜間安靜時段，請放低交談與通話音量。</div>
-          <div><span class="lang-tag">[简体]</span>22:00–07:00 为夜间安静时段，请放低交谈与通话音量。</div>
+          <div class="langs">
+            <div><span class="lang-tag">[한국어]</span>22:00~07:00는 정숙 시간입니다. 대화와 통화는 조용히 부탁드립니다.</div>
+            <div><span class="lang-tag">[繁體]</span>22:00–07:00 為夜間安靜時段，請放低交談與通話音量。</div>
+            <div><span class="lang-tag">[简体]</span>22:00–07:00 为夜间安静时段，请放低交谈与通话音量。</div>
+          </div>
+          <div class="rule-jp">日本語確認：22時以降の静粛時間</div>
         </div>
       </article>
 
       <article class="rule">
-        <div class="rule-head">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M2 15h14v3H2z"/><path d="M19 15v3"/><path d="M18 10c0-2-2-2-2-4"/><path d="M3 3l18 18"/></svg>
+        </div>
+        <div class="rule-body">
           <div class="rule-en">4. Strictly non-smoking throughout the entire building (including e-cigarettes).</div>
-          <span class="rule-jp-tag">日本語確認：館内全面禁煙（電子タバコ含む）</span>
-        </div>
-        <div class="langs">
-          <div><span class="lang-tag">[한국어]</span>관내 전체 금연입니다(전자담배 포함).</div>
-          <div><span class="lang-tag">[繁體]</span>全館禁止吸菸（含電子菸）。</div>
-          <div><span class="lang-tag">[简体]</span>全馆禁止吸烟（含电子烟）。</div>
+          <div class="langs">
+            <div><span class="lang-tag">[한국어]</span>관내 전체 금연입니다(전자담배 포함).</div>
+            <div><span class="lang-tag">[繁體]</span>全館禁止吸菸（含電子菸）。</div>
+            <div><span class="lang-tag">[简体]</span>全馆禁止吸烟（含电子烟）。</div>
+          </div>
+          <div class="rule-jp">日本語確認：館内全面禁煙（電子タバコ含む）</div>
         </div>
       </article>
 
       <article class="rule">
-        <div class="rule-head">
-          <div class="rule-en">5. Please separate burnable trash, plastic bottles, and cans into the labeled bins.</div>
-          <span class="rule-jp-tag">日本語確認：ゴミ分別のお願い</span>
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>
         </div>
-        <div class="langs">
-          <div><span class="lang-tag">[한국어]</span>가연성 쓰레기(타는 쓰레기), 페트병, 캔은 표시된 분리수거함에 넣어 주세요.</div>
-          <div><span class="lang-tag">[繁體]</span>請將可燃垃圾、寶特瓶與鐵鋁罐分類投入標示垃圾桶。</div>
-          <div><span class="lang-tag">[简体]</span>请将可燃垃圾、塑料瓶与易拉罐分类投入对应垃圾桶。</div>
+        <div class="rule-body">
+          <div class="rule-en">5. Please separate burnable trash, plastic bottles, and cans into the labeled bins.</div>
+          <div class="langs">
+            <div><span class="lang-tag">[한국어]</span>가연성 쓰레기(타는 쓰레기), 페트병, 캔은 표시된 분리수거함에 넣어 주세요.</div>
+            <div><span class="lang-tag">[繁體]</span>請將可燃垃圾、寶特瓶與鐵鋁罐分類投入標示垃圾桶。</div>
+            <div><span class="lang-tag">[简体]</span>请将可燃垃圾、塑料瓶与易拉罐分类投入对应垃圾桶。</div>
+          </div>
+          <div class="rule-jp">日本語確認：ゴミ分別のお願い</div>
         </div>
       </article>
     </section>
@@ -278,7 +301,7 @@
     <div>サービス名：安心予約サポート（オンラインにて日本全国対応）</div>
     <div>担当：黄（ファン） ／ メール：<a href="mailto:hxiuying960@gmail.com">hxiuying960@gmail.com</a></div>
     <div>特定商取引法に基づく表記・プライバシーポリシー：<a href="./legal.html">こちらをご確認ください</a></div>
-    <div style="margin-top:6px;font-size:11px;">※本サンプルの試作をご希望の施設様は、お送りしたメールへ「希望」とご返信ください。</div>
+    <div style="margin-top:6px;font-size:12px;">※本サンプルの試作をご希望の施設様は、お送りしたメールへ「希望」とご返信ください。</div>
   </section>
 </body>
 </html>

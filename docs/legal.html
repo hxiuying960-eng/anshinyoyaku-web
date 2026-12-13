@@ -25,10 +25,15 @@
     a:hover { text-decoration: underline; }
     h1 { font-size: 20px; margin: 12px 0 4px; }
     h2 { font-size: 16px; border-bottom: 1px solid #e2ddd3; padding-bottom: 6px; margin-top: 24px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid #e2ddd3; text-align: left; vertical-align: top; }
-    th { width: 32%; color: #6e685f; font-weight: 600; }
-    p { font-size: 13px; color: #5c564e; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { padding: 12px 8px; border-bottom: 1px solid #e2ddd3; text-align: left; vertical-align: top; word-break: break-word; }
+    th { width: 34%; color: #555; font-weight: 600; }
+    p { font-size: 15px; color: #444; }
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      th, td { display: block; width: 100%; padding: 6px 0; }
+      th { border-bottom: none; padding-top: 12px; color: #22201e; }
+    }
   </style>
 </head>
 <body>
