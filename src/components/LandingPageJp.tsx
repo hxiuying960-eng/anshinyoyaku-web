@@ -152,7 +152,7 @@ export default function LandingPageJp() {
         <div className="lg:col-span-7 space-y-5">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF2F2] border border-[#E5C6C6] text-[#9B2C2C] text-xs font-bold">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>先着5店舗様限定 モニター特別価格（最大15,200円OFF）受付中</span>
+            <span>モニター特別価格（9,800円〜税込）オンラインにて全国対応</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-bold leading-snug tracking-tight text-[#22201E]">
@@ -165,7 +165,7 @@ export default function LandingPageJp() {
             ご準備いただくのは<strong>料金表やメニューのスマホ写真だけ</strong>。
             <br />
             6分割リッチメニュー制作・丁寧な自動応答・初回クーポン設定から、飲食店様に大好評の
-            <strong>「4言語アレルギー誤訳防止＆お通し事前同意予約ページ（安心予約）」</strong>
+            <strong>「4言語（英・韓・繁・簡）多言語事前案内＆お通し事前同意予約ページ（安心予約）」</strong>
             まで一括でお任せいただけます。
           </p>
 
@@ -282,7 +282,7 @@ export default function LandingPageJp() {
               お店の課題に合わせて選べる3つのプラン
             </h2>
             <p className="text-xs sm:text-sm text-[#6E685F]">
-              実績掲載にご協力いただける<strong>先着5店舗様限定</strong>でモニター特別価格にてご提供中です
+              実績掲載にご協力いただける店舗・施設様向けにモニター特別価格（税込）にてご提供中です
             </p>
           </div>
 
@@ -414,7 +414,7 @@ export default function LandingPageJp() {
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#22201E] shrink-0 mt-0.5" />
                     <span>
-                      <strong>AI誤訳ゼロ固定辞書</strong>（ヴィーガン・鰹出汁不可等の自動お断り機能＋LINE日本語ワンタップ承認）
+                      <strong>固定辞書による多言語事前確認</strong>（ヴィーガン・鰹出汁不可等の自動お断り機能＋LINE日本語ワンタップ承認）
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
@@ -649,7 +649,7 @@ export default function LandingPageJp() {
       {/* Footer */}
       <footer className="border-t border-[#E2DDD3] bg-white py-8 px-4 text-xs text-[#6E685F]">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
-          <div>© 安心予約 (AnshinYoyaku) &amp; LINE公式構築サポート</div>
+          <div>© 安心予約サポート（オンライン全国対応）｜お問合せ：hxiuying960@gmail.com</div>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/demo" className="hover:text-[#22201E]">
               4言語予約デモ

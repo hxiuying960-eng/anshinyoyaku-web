@@ -409,7 +409,7 @@ export default function LineSimulatorClient() {
             このLINE初期構築＋自動応答を、貴施設・貴院専用でお作りします
           </div>
           <p className="text-xs text-[#6E685F]">
-            先着5施設様限定：モニター価格 <strong>9,800円〜</strong>（自動応答・ポイントカード込み 19,800円）
+            モニター特別価格：初期構築 <strong>9,800円〜（税込）</strong>（自動応答・ポイントカード込み 19,800円税込）
           </p>
           <Link
             href="/#order-form"
