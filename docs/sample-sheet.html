@@ -205,7 +205,7 @@
     <div class="sample-stamp">SAMPLE</div>
     <header class="header">
       <div class="kicker">Welcome — House Rules &amp; Stay Guide</div>
-      <h1>〇〇 ゲストハウス（施設名サンプル）</h1>
+      <h1 id="shop-title">〇〇 ゲストハウス（施設名サンプル）</h1>
       <div class="sub-jp">ご宿泊ありがとうございます。快適にお過ごしいただくため、館内ルールのご確認をお願いいたします。（記載内容はサンプルです）</div>
     </header>
 
@@ -291,7 +291,7 @@
     </div>
 
     <footer class="footer">
-      <span>〇〇 ゲストハウス — Stay Guide (EN / KO / ZH-TW / ZH-CN)</span>
+      <span id="shop-footer">〇〇 ゲストハウス — Stay Guide (EN / KO / ZH-TW / ZH-CN)</span>
       <span>Sample Layout by 安心予約サポート</span>
     </footer>
   </main>
@@ -303,6 +303,18 @@
     <div>特定商取引法に基づく表記・プライバシーポリシー：<a href="./legal.html">こちらをご確認ください</a></div>
     <div style="margin-top:6px;font-size:12px;">※本サンプルの試作をご希望の施設様は、お送りしたメールへ「希望」とご返信ください。</div>
   </section>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var name = params.get("name");
+      if (name && name.trim()) {
+        var clean = name.trim();
+        document.getElementById("shop-title").textContent = clean;
+        document.getElementById("shop-footer").textContent = clean + " — Stay Guide (EN / KO / ZH-TW / ZH-CN)";
+        document.title = clean + " 宿泊ルール4言語案内シート｜安心予約サポート";
+      }
+    })();
+  </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e6e2fde9e3494f819a7044f37e4914b3"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
