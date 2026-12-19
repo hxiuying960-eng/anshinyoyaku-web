@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>飲食店向け 4言語ご来店案内シート（A4サンプル）｜安心予約サポート</title>
+  <style>
+    :root {
+      --desk: #e9e9ec;
+      --paper: #ffffff;
+      --ink: #1a1a1a;
+      --muted: #6b6b6b;
+      --line: #d4d4d4;
+      --accent: #8b3a2b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 12px 48px;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+    .toolbar {
+      max-width: 794px;
+      margin: 0 auto 16px;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .toolbar button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sheet {
+      position: relative;
+      max-width: 794px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid #bdbdbd;
+      padding: 36px 40px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+    .sample-stamp {
+      position: absolute;
+      top: 22px;
+      right: 28px;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      padding: 3px 9px;
+      border-radius: 3px;
+    }
+    .header {
+      border-top: 4px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 12px 0;
+      margin-bottom: 18px;
+    }
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 4px 0 2px; font-size: 22px; line-height: 1.25; }
+    .sub-jp { font-size: 11px; color: var(--muted); }
+    .rule-list { display: flex; flex-direction: column; gap: 10px; }
+    .rule {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 11px 14px;
+      background: #fff;
+    }
+    .icon-box {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .icon-box svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .rule-body { flex: 1; min-width: 0; }
+    .rule-en { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+    .langs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 12px;
+      color: #2b2b2b;
+      margin-bottom: 4px;
+    }
+    .lang-tag { font-weight: 700; color: var(--accent); margin-right: 3px; }
+    .rule-jp { font-size: 10.5px; color: var(--muted); }
+    .note-box {
+      margin-top: 14px;
+      padding: 9px 12px;
+      border: 1px dashed #999;
+      border-left: 3px solid var(--accent);
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+    .footer {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .operator {
+      max-width: 794px;
+      margin: 18px auto 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .operator h2 { margin: 0 0 6px; font-size: 14px; color: var(--ink); }
+    .operator a { color: var(--accent); font-weight: 600; }
+    @media (max-width: 640px) {
+      .sheet { padding: 20px 16px; }
+      .langs { grid-template-columns: 1fr; gap: 4px; }
+      .sample-stamp { position: static; display: inline-block; margin-bottom: 8px; }
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #fff; padding: 0; }
+      .toolbar, .operator { display: none !important; }
+      .sheet { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>完成イメージ（A4・モノクロ印刷対応）</strong>｜お通し・注文ルール・決済方法など貴店の実情に合わせて調整します</span>
+    <button type="button" onclick="window.print()">A4印刷 / PDF保存を試す</button>
+  </div>
+
+  <main class="sheet">
+    <div class="sample-stamp">SAMPLE</div>
+    <header class="header">
+      <div class="kicker">Welcome — Dining &amp; Ordering Guide</div>
+      <h1 id="shop-title">〇〇 飲食店（店舗名サンプル）</h1>
+      <div class="sub-jp">ご来店ありがとうございます。海外からのお客様にもスムーズにお楽しみいただくための4言語ご案内シートです。（記載内容はサンプルです）</div>
+    </header>
+
+    <section class="rule-list">
+      <article class="rule">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 2v10a4 4 0 0 0 8 0V2"/><path d="M12 16v6"/><path d="M8 22h8"/></svg>
+        </div>
+        <div class="rule-body">
+          <div class="rule-en">1. One drink order per guest is required. Table charge (Otoshi appetizer): ¥500 / person.</div>
+          <div class="langs">
+            <div><span class="lang-tag">[한국어]</span>1인 1음료 주문 부탁드립니다. 기본 안주(오토시) 자릿세 500엔이 부과됩니다.</div>
+            <div><span class="lang-tag">[繁體]</span>每位低消一杯飲品。另酌收開胃小菜（お通し）座位費 500 日圓／人。</div>
+            <div><span class="lang-tag">[简体]</span>每位需点一杯饮品。另收开胃小菜（お通し）餐位费 500 日元／人。</div>
+          </div>
+          <div class="rule-jp">日本語確認：ワンドリンク制・お通し／席料のご説明（不要な場合は削除可）</div>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+        </div>
+        <div class="rule-body">
+          <div class="rule-en">2. Please inform our staff of any food allergies or dietary restrictions before ordering.</div>
+          <div class="langs">
+            <div><span class="lang-tag">[한국어]</span>식품 알레르기나 못 드시는 재료가 있으시면 주문 전에 직원에게 말씀해 주세요.</div>
+            <div><span class="lang-tag">[繁體]</span>如有食物過敏或飲食禁忌，請於點餐前告知店員。</div>
+            <div><span class="lang-tag">[简体]</span>如有食物过敏或饮食禁忌，请在点餐前告知店员。</div>
+          </div>
+          <div class="rule-jp">日本語確認：アレルギー・苦手食材の事前確認（対応不可食材の明記も可能）</div>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        </div>
+        <div class="rule-body">
+          <div class="rule-en">3. Payment: Cash &amp; Credit Cards accepted. All prices include tax. No tipping needed in Japan.</div>
+          <div class="langs">
+            <div><span class="lang-tag">[한국어]</span>결제: 현금 및 신용카드 가능. 표시 가격은 세금 포함이며 팁은 필요하지 않습니다.</div>
+            <div><span class="lang-tag">[繁體]</span>付款方式：接受現金與信用卡。標價均已含稅，無需另付小費。</div>
+            <div><span class="lang-tag">[简体]</span>付款方式：支持现金及信用卡。标价均已含税，无需支付小费。</div>
+          </div>
+          <div class="rule-jp">日本語確認：決済方法（現金のみ等への変更可）・税込表示</div>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <div class="rule-body">
+          <div class="rule-en">4. Photos of your food are welcome! Please refrain from photographing other guests or staff.</div>
+          <div class="langs">
+            <div><span class="lang-tag">[한국어]</span>음식 사진 촬영은 환영합니다. 다른 손님이나 직원이 찍히지 않도록 배려해 주세요.</div>
+            <div><span class="lang-tag">[繁體]</span>歡迎拍攝餐點照片，請避免拍攝到其他顧客或店內工作人員。</div>
+            <div><span class="lang-tag">[简体]</span>欢迎拍摄餐品照片，请勿拍摄其他顾客或店内工作人员。</div>
+          </div>
+          <div class="rule-jp">日本語確認：撮影マナー・店内配慮のお願い</div>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M2 15h14v3H2z"/><path d="M19 15v3"/><path d="M18 10c0-2-2-2-2-4"/><path d="M3 3l18 18"/></svg>
+        </div>
+        <div class="rule-body">
+          <div class="rule-en">5. Non-smoking inside the restaurant. Outside food and drinks are not permitted.</div>
+          <div class="langs">
+            <div><span class="lang-tag">[한국어]</span>매장 내 전면 금연입니다. 외부 음식 및 음료 반입은 삼가 주세요.</div>
+            <div><span class="lang-tag">[繁體]</span>店內全面禁菸，請勿攜帶外食及飲料入內。</div>
+            <div><span class="lang-tag">[简体]</span>店内全面禁烟，谢绝自带外食及酒水饮品。</div>
+          </div>
+          <div class="rule-jp">日本語確認：店内禁煙・持ち込み不可（滞在時間制・ベビーカー対応等にも差替可）</div>
+        </div>
+      </article>
+    </section>
+
+    <div class="note-box">
+      <strong>カスタム欄（サンプル）：</strong> 「ラストオーダー時間」「混雑時の2時間制」「おすすめ人気メニュー3選の4言語紹介」などもA4・1枚にまとめて印刷用PDFとして納品できます。
+    </div>
+
+    <footer class="footer">
+      <span id="shop-footer">〇〇 飲食店 — Dining Guide (EN / KO / ZH-TW / ZH-CN)</span>
+      <span>Sample Layout by 安心予約サポート</span>
+    </footer>
+  </main>
+
+  <section class="operator">
+    <h2>料金プラン・運営者情報（オンライン全国対応）</h2>
+    <div style="margin-bottom:8px;color:#1a1a1a;">
+      <div>・<strong>4言語A4ご来店案内シート 個別作成</strong>（SAMPLE透かし解除・貴店の決済/席料/独自ルール反映）：<strong>1,980円（税込）</strong></div>
+      <div>・<strong>LINE公式アカウント初期構築＋多言語事前予約案内セット</strong>（リッチメニュー・夜間自動応答含む）：<strong>9,800円〜（税込）</strong></div>
+    </div>
+    <div>担当：黄（ファン） ／ メール：<a href="mailto:hxiuying960@gmail.com">hxiuying960@gmail.com</a></div>
+    <div>特定商取引法に基づく表記・プライバシーポリシー：<a href="./legal.html">こちらをご確認ください</a></div>
+    <div style="margin-top:6px;font-size:12px;">※貴店仕様の無料試作をご希望の場合は、お送りしたメールへ「希望」の一言だけご返信ください。</div>
+  </section>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var name = (params.get("name") || "").trim();
+      if (name) {
+        document.getElementById("shop-title").textContent = name;
+        document.getElementById("shop-footer").textContent = name + " — Dining Guide (EN / KO / ZH-TW / ZH-CN)";
+        document.title = name + " 様｜4言語ご来店案内シート｜安心予約サポート";
+      }
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e6e2fde9e3494f819a7044f37e4914b3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

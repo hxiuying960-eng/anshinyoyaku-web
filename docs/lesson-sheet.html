@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>体験・教室向け 4言語事前案内シート（A4サンプル）｜安心予約サポート</title>
+  <style>
+    :root {
+      --desk: #e9e9ec;
+      --paper: #ffffff;
+      --ink: #1a1a1a;
+      --muted: #6b6b6b;
+      --line: #d4d4d4;
+      --accent: #2c5282;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 12px 48px;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+    .toolbar {
+      max-width: 794px;
+      margin: 0 auto 16px;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .toolbar button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sheet {
+      position: relative;
+      max-width: 794px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid #bdbdbd;
+      padding: 36px 40px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+    .sample-stamp {
+      position: absolute;
+      top: 22px;
+      right: 28px;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      padding: 3px 9px;
+      border-radius: 3px;
+    }
+    .header {
+      border-top: 4px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 12px 0;
+      margin-bottom: 18px;
+    }
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 4px 0 2px; font-size: 22px; line-height: 1.25; }
+    .sub-jp { font-size: 11px; color: var(--muted); }
+    .rule-list { display: flex; flex-direction: column; gap: 10px; }
+    .rule {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 11px 14px;
+      background: #fff;
+    }
+    .icon-box {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .icon-box svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .rule-body { flex: 1; min-width: 0; }
+    .rule-en { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+    .langs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 12px;
+      color: #2b2b2b;
+      margin-bottom: 4px;
+    }
+    .lang-tag { font-weight: 700; color: var(--accent); margin-right: 3px; }
+    .rule-jp { font-size: 10.5px; color: var(--muted); }
+    .note-box {
+      margin-top: 14px;
+      padding: 9px 12px;
+      border: 1px dashed #999;
+      border-left: 3px solid var(--accent);
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+    .footer {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .operator {
+      max-width: 794px;
+      margin: 18px auto 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .operator h2 { margin: 0 0 6px; font-size: 14px; color: var(--ink); }
+    .operator a { color: var(--accent); font-weight: 600; }
+    @media (max-width: 640px) {
+      .sheet { padding: 20px 16px; }
+      .langs { grid-template-columns: 1fr; gap: 4px; }
+      .sample-stamp { position: static; display: inline-block; margin-bottom: 8px; }
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #fff; padding: 0; }
+      .toolbar, .operator { display: none !important; }
+      .sheet { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>完成イメージ（A4・モノクロ印刷／事前送付PDF両対応）</strong>｜持ち物・集合時間・キャンセル規定は貴教室に合わせて調整します</span>
+    <button type="button" onclick="window.print()">A4印刷 / PDF保存を試す</button>
+  </div>
+
+  <main class="sheet">
+    <div class="sample-stamp">SAMPLE</div>
+    <header class="header">
+      <div class="kicker" id="kicker">Welcome — Workshop &amp; Experience Guide</div>
+      <h1 id="shop-title">〇〇 体験工房・教室（サンプル）</h1>
+      <div class="sub-jp" id="sub-jp">ご参加ありがとうございます。当日スムーズに体験をお楽しみいただくための事前ご案内シートです。（記載内容はサンプルです）</div>
+    </header>
+
+    <section class="rule-list">
+      <article class="rule">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <div class="rule-body">
+          <div class="rule-en">1. Please arrive 10 minutes before your session. Late arrivals over 15 min may shorten or cancel the session.</div>
+          <div class="langs">
+            <div><span class="lang-tag">[한국어]</span>시작 10분 전까지 도착해 주세요. 15분 이상 지각 시 체험 시간이 단축되거나 취소될 수 있습니다.</div>
+            <div><span class="lang-tag">[繁體]</span>請於開始前 10 分鐘抵達。遲到超過 15 分鐘可能會縮短或取消體驗。</div>
+            <div><span class="lang-tag">[简体]</span>请于开始前 10 分钟到达。迟到超过 15 分钟可能会缩短或取消体验。</div>
+          </div>
+          <div class="rule-jp">日本語確認：集合時間・遅刻時の対応</div>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <div class="rule-body">
+          <div class="rule-en">2. All tools &amp; materials are provided. Please wear comfortable clothes you don't mind getting slightly messy.</div>
+          <div class="langs">
+            <div><span class="lang-tag">[한국어]</span>도구와 재료는 모두 준비되어 있습니다. 움직이기 편하고 오염되어도 괜찮은 복장으로 오세요.</div>
+            <div><span class="lang-tag">[繁體]</span>現場均備妥所需工具與材料，請穿著輕便且不怕弄髒的服裝前來。</div>
+            <div><span class="lang-tag">[简体]</span>现场提供所需工具与材料，请穿着方便活动且不怕弄脏的服装。</div>
+          </div>
+          <div class="rule-jp">日本語確認：持ち物・服装のご案内（エプロン・上履き・飲み物等に変更可）</div>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 14l6 6M15 14l-6 6"/></svg>
+        </div>
+        <div class="rule-body">
+          <div class="rule-en">3. Cancellation Policy: Free up to 48 hours before. 50% fee the day before; 100% on the day / no-show.</div>
+          <div class="langs">
+            <div><span class="lang-tag">[한국어]</span>취소 규정: 48시간 전까지 무료 / 전날 50% / 당일 및 노쇼 100% 수수료가 발생합니다.</div>
+            <div><span class="lang-tag">[繁體]</span>取消規定：48 小時前免費；前一日收 50%；當日取消或未到收 100%。</div>
+            <div><span class="lang-tag">[简体]</span>取消规定：48 小时前免费；前一日收 50%；当日取消或未到收 100%。</div>
+          </div>
+          <div class="rule-jp">日本語確認：キャンセル規定・振替ルール（貴教室の規約に合わせて調整）</div>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <div class="rule-body">
+          <div class="rule-en">4. Photos of your own work are welcome. Please ask the instructor before recording video or filming others.</div>
+          <div class="langs">
+            <div><span class="lang-tag">[한국어]</span>본인 작품 사진 촬영은 가능합니다. 동영상 촬영이나 다른 참가자 촬영은 강사에게 미리 확인해 주세요.</div>
+            <div><span class="lang-tag">[繁體]</span>歡迎拍攝個人作品照片；錄影或拍攝其他學員前，請先徵得老師同意。</div>
+            <div><span class="lang-tag">[简体]</span>欢迎拍摄个人作品照片；录像或拍摄其他学员前，请先征得老师同意。</div>
+          </div>
+          <div class="rule-jp">日本語確認：写真・動画撮影と教室内マナー</div>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        </div>
+        <div class="rule-body">
+          <div class="rule-en">5. Payment &amp; Shipping: Please settle the fee at reception. Overseas shipping for finished works is available upon request.</div>
+          <div class="langs">
+            <div><span class="lang-tag">[한국어]</span>결제 및 배송: 접수처에서 결제해 주세요. 완성 작품의 해외 배송이 필요하시면 문의해 주세요.</div>
+            <div><span class="lang-tag">[繁體]</span>付款與寄送：請於櫃台結帳；如需將完成作品寄送至海外，請洽現場人員。</div>
+            <div><span class="lang-tag">[简体]</span>付款与寄送：请在前台结账；如需将成品寄送至海外，请咨询现场人员。</div>
+          </div>
+          <div class="rule-jp">日本語確認：お支払い・作品のお渡し／発送案内（月謝・体験料の案内にも差替可）</div>
+        </div>
+      </article>
+    </section>
+
+    <div class="note-box">
+      <strong>活用イメージ：</strong> 教室内の掲示用A4シートとしてだけでなく、予約確定メールやLINEで事前にPDF送付しておけば、当日の英語説明・遅刻・キャンセルの行き違いを大きく減らせます。
+    </div>
+
+    <footer class="footer">
+      <span id="shop-footer">〇〇 体験工房・教室 — Participant Guide (EN / KO / ZH-TW / ZH-CN)</span>
+      <span>Sample Layout by 安心予約サポート</span>
+    </footer>
+  </main>
+
+  <section class="operator">
+    <h2>料金プラン・運営者情報（オンライン全国対応）</h2>
+    <div style="margin-bottom:8px;color:#1a1a1a;">
+      <div>・<strong>4言語A4事前案内シート 個別作成</strong>（SAMPLE透かし解除・貴教室の持ち物/規約/アクセス反映）：<strong>1,980円（税込）</strong></div>
+      <div>・<strong>LINE公式アカウント初期構築＋体験予約・振替自動応答セット</strong>（6分割メニュー含む）：<strong>9,800円〜（税込）</strong></div>
+    </div>
+    <div>担当：黄（ファン） ／ メール：<a href="mailto:hxiuying960@gmail.com">hxiuying960@gmail.com</a></div>
+    <div>特定商取引法に基づく表記・プライバシーポリシー：<a href="./legal.html">こちらをご確認ください</a></div>
+    <div style="margin-top:6px;font-size:12px;">※貴教室仕様の無料試作をご希望の場合は、お送りしたメールへ「希望」の一言だけご返信ください。</div>
+  </section>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var name = (params.get("name") || "").trim();
+      var type = (params.get("type") || "culture").toLowerCase();
+      if (type === "lesson") {
+        document.getElementById("kicker").textContent = "Welcome — Trial Lesson & Class Guide";
+      }
+      if (name) {
+        document.getElementById("shop-title").textContent = name;
+        document.getElementById("shop-footer").textContent = name + " — Guide (EN / KO / ZH-TW / ZH-CN)";
+        document.title = name + " 様｜4言語事前案内シート｜安心予約サポート";
+      }
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e6e2fde9e3494f819a7044f37e4914b3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
