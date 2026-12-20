@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hxiuying960-eng.github.io/anshinyoyaku-web/sitemap.xml
