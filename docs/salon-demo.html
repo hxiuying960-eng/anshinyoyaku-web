@@ -3,330 +3,602 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LINE公式アカウント夜間・施術中自動応答サンプル｜安心予約サポート</title>
+  <title>サロン・治療院向け LINE公式アカウント自動受付デザイン見本｜安心予約サポート</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #eef1f5;
-      --card: #ffffff;
-      --ink: #1a1d21;
-      --muted: #606770;
-      --line: #dfe3e8;
-      --line-green: #06c755;
-      --line-bg: #8cabd9;
-      --accent: #1f4b3f;
+      --canvas: #f3efe9;
+      --paper: #fcfaf7;
+      --ink: #26221f;
+      --ink-soft: #5c544e;
+      --muted: #8b8178;
+      --hairline: #dfd8ce;
+      --accent: #7d614b;
+      --accent-soft: #efe9e1;
+      --menu-bg: #f6f2ec;
+      --menu-tile: #fdfbf8;
+      --menu-border: #dcd3c6;
+      --talk-bg: #dcd5cb;
+      --user-bubble: #e5dec9;
     }
+    body[data-theme="clinic"] {
+      --canvas: #edf0ec;
+      --paper: #fafbf9;
+      --ink: #1e2823;
+      --ink-soft: #4a5750;
+      --muted: #76837c;
+      --hairline: #d3dbd5;
+      --accent: #385c4f;
+      --accent-soft: #e6ede9;
+      --menu-bg: #eef2ef;
+      --menu-tile: #fbfcfa;
+      --menu-border: #cad4cd;
+      --talk-bg: #cfd8d2;
+      --user-bubble: #dce8df;
+    }
+    body[data-theme="pet"] {
+      --canvas: #f5efe8;
+      --paper: #fdfaf6;
+      --ink: #2b231e;
+      --ink-soft: #5e5148;
+      --muted: #8d7e73;
+      --hairline: #e3d8cc;
+      --accent: #9c6340;
+      --accent-soft: #f3e8df;
+      --menu-bg: #f7efe7;
+      --menu-tile: #fffdfa;
+      --menu-border: #e0d1c3;
+      --talk-bg: #dfd4c8;
+      --user-bubble: #efe2cf;
+    }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 20px 12px 48px;
-      background: var(--bg);
+      padding: 24px 16px 60px;
+      background: var(--canvas);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
-      line-height: 1.5;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease;
     }
-    .wrap {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .banner {
-      background: #1a1d21;
-      color: #fff;
-      padding: 14px 18px;
-      border-radius: 10px;
-      margin-bottom: 18px;
+    .mincho { font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+    .en-serif { font-family: "Cormorant Garamond", "Shippori Mincho", Georgia, serif; }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    /* Editorial Top Masthead */
+    .top-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 10px;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--ink);
     }
-    .banner-title { font-size: 14px; font-weight: 700; }
-    .banner-sub { font-size: 12px; color: #cfd6df; }
-    .badge {
-      display: inline-block;
-      background: var(--line-green);
-      color: #fff;
+    .brand-eyebrow {
       font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
+      letter-spacing: 0.22em;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-weight: 600;
     }
-    .grid {
+    .top-title {
+      margin: 4px 0 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .theme-tabs {
+      display: inline-flex;
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+      padding: 3px;
+      gap: 3px;
+    }
+    .theme-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: 0.03em;
+    }
+    .theme-tab.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Main 2-Column Showcase */
+    .showcase {
       display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 20px;
+      grid-template-columns: 376px 1fr;
+      gap: 32px;
       align-items: start;
     }
-    /* Phone Simulator */
-    .phone {
-      background: #111;
-      border-radius: 28px;
-      padding: 10px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+
+    /* Refined Mobile Device Frame */
+    .device-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
-    .phone-screen {
-      background: var(--line-bg);
-      border-radius: 20px;
+    .device-hint {
+      font-size: 11.5px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .iphone {
+      width: 100%;
+      max-width: 376px;
+      background: #23201e;
+      border-radius: 38px;
+      padding: 11px;
+      box-shadow: 0 24px 54px rgba(30, 24, 18, 0.18), 0 4px 12px rgba(30, 24, 18, 0.08);
+    }
+    .screen {
+      background: var(--talk-bg);
+      border-radius: 28px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
-    .line-header {
-      background: #273246;
-      color: #fff;
-      padding: 12px 14px;
+
+    /* LINE Top Bar */
+    .talk-bar {
+      background: rgba(38, 34, 31, 0.94);
+      color: #faf8f5;
+      padding: 14px 16px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+    }
+    .talk-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .shop-monogram {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 13px;
       font-weight: 700;
     }
-    .line-header small {
-      display: block;
-      font-size: 10px;
-      font-weight: 400;
-      color: #cbd5e1;
+    .talk-shop-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
     }
-    .chat-area {
-      padding: 12px;
-      height: 290px;
+    .talk-status {
+      font-size: 10px;
+      color: rgba(250,248,245,0.72);
+      display: block;
+    }
+    .sample-pill {
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 2px 7px;
+    }
+
+    /* Chat Stream */
+    .chat-stream {
+      height: 256px;
       overflow-y: auto;
+      padding: 14px 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
-    .msg {
-      max-width: 86%;
-      padding: 9px 12px;
-      border-radius: 14px;
-      font-size: 12.5px;
-      line-height: 1.5;
-      white-space: pre-line;
-    }
-    .msg.bot {
-      align-self: flex-start;
-      background: #fff;
-      color: #1a1d21;
-      border-top-left-radius: 4px;
-    }
-    .msg.user {
-      align-self: flex-end;
-      background: #8de055;
-      color: #111;
-      border-top-right-radius: 4px;
-    }
-    .msg-time {
+    .date-chip {
+      align-self: center;
+      background: rgba(0,0,0,0.16);
+      color: #fff;
       font-size: 10px;
-      color: #2d3e57;
+      padding: 2px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.06em;
+    }
+    .bot-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      max-width: 90%;
+    }
+    .bot-ava {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--accent);
+      border: 1px solid var(--menu-border);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
       margin-top: 2px;
     }
-    .rich-menu-bar {
-      background: #fff;
-      border-top: 1px solid #d1d5db;
+    .bubble {
+      padding: 10px 13px;
+      font-size: 12px;
+      line-height: 1.58;
+      white-space: pre-line;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
-    .rich-menu-caption {
-      font-size: 10.5px;
-      color: var(--muted);
-      text-align: center;
-      padding: 5px 8px;
-      background: #f8fafc;
-      border-bottom: 1px solid #e5e7eb;
+    .bubble.bot {
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 2px 14px 14px 14px;
     }
-    .rich-grid {
+    .user-row {
+      align-self: flex-end;
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      max-width: 84%;
+    }
+    .read-meta {
+      font-size: 9.5px;
+      color: #49443e;
+      line-height: 1.2;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .bubble.user {
+      background: var(--user-bubble);
+      color: var(--ink);
+      border-radius: 14px 2px 14px 14px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    /* Bespoke Boutique 6-Tile Rich Menu */
+    .rich-menu {
+      background: var(--menu-bg);
+      border-top: 1.5px solid var(--menu-border);
+      padding: 7px 8px 9px;
+    }
+    .rm-brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px 6px;
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .rm-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: #e5e7eb;
+      gap: 5px;
     }
-    .rich-btn {
-      background: #fff;
-      border: none;
-      padding: 13px 6px;
+    .rm-tile {
+      background: var(--menu-tile);
+      border: 1px solid var(--menu-border);
+      padding: 10px 4px 9px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 700;
+      gap: 4px;
       color: var(--ink);
-      transition: background 0.15s;
+      font-family: inherit;
+      position: relative;
+      transition: all 0.16s ease;
     }
-    .rich-btn:hover, .rich-btn.active {
-      background: #ecfdf3;
-      color: #047857;
+    .rm-tile::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border: 0.5px solid rgba(125, 97, 75, 0.16);
+      pointer-events: none;
     }
-    .rich-btn svg {
-      width: 19px;
-      height: 19px;
-      stroke: currentColor;
+    .rm-tile:hover, .rm-tile.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .rm-en {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .rm-tile svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--accent);
       fill: none;
-      stroke-width: 1.8;
+      stroke-width: 1.4;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
-    /* Right Panel */
-    .panel {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 18px 20px;
-    }
-    .card h1 {
-      margin: 0 0 6px;
-      font-size: 20px;
-      line-height: 1.3;
-    }
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 15px;
+    .rm-jp {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
       color: var(--ink);
     }
-    .lead {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-    .points {
-      margin: 10px 0 0;
-      padding: 0;
-      list-style: none;
+
+    /* Right Editorial Story Column */
+    .story-col {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 13px;
+      gap: 18px;
     }
-    .points li {
-      padding-left: 18px;
-      position: relative;
+    .editorial-box {
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      padding: 24px 26px;
     }
-    .points li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--line-green);
-      font-weight: 800;
+    .editorial-box h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: 0.04em;
     }
-    .plan-box {
-      border: 1px solid #d1e7dd;
-      background: #f6fbf8;
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 8px;
+    .lead-copy {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
     }
-    .plan-title {
+
+    /* Dual Perspective (Customer vs Owner) */
+    .dual-perspective {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .persp-card {
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-top: 2.5px solid var(--accent);
+      padding: 13px 15px;
+    }
+    .persp-tag {
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .persp-title {
       font-size: 13.5px;
       font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .persp-body {
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    /* Pricing Menu Card */
+    .menu-price-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .menu-plan {
+      background: #fff;
+      border: 1px solid var(--hairline);
+      padding: 14px 16px;
+    }
+    .menu-plan-top {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      border-bottom: 1px dotted var(--hairline);
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+    .plan-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .plan-yen {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .plan-yen small { font-size: 11px; font-weight: 400; color: var(--muted); }
+    .plan-detail {
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .cta-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--menu-border);
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .cta-text {
+      font-size: 12.5px;
+      color: var(--ink);
+      flex: 1;
+      min-width: 220px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    .cta-btn:hover { opacity: 0.92; }
+
+    .foot-bar {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       gap: 8px;
-    }
-    .price { color: #047857; font-weight: 800; }
-    .plan-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .cta-note {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 8px;
-      padding: 11px 14px;
-      font-size: 12.5px;
-      color: #78350f;
-    }
-    .operator {
-      margin-top: 16px;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 14px 18px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
     }
-    .operator a { color: #047857; font-weight: 600; }
-    @media (max-width: 780px) {
-      .grid { grid-template-columns: 1fr; }
-      .phone { max-width: 390px; margin: 0 auto; width: 100%; }
+    .foot-bar a { color: var(--ink); }
+
+    @media (max-width: 840px) {
+      .showcase { grid-template-columns: 1fr; }
+      .dual-perspective { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <div class="banner">
+<body data-theme="salon">
+  <div class="container">
+    <header class="top-head">
       <div>
-        <div class="banner-title" id="banner-title">〇〇 様 専用｜LINE自動応答・リッチメニュー完成イメージ</div>
-        <div class="banner-sub">下のスマホ画面の6ボタンをタップすると、お客様への自動返信を体験できます（サンプル）</div>
+        <div class="brand-eyebrow en-serif">Bespoke LINE Official Account Design Preview</div>
+        <h1 class="top-title mincho" id="page-heading">〇〇 様 専用｜LINE自動受付・リッチメニュー見本</h1>
       </div>
-      <span class="badge">デモ体験・無料試作対応</span>
-    </div>
+      <div class="theme-tabs" role="tablist" aria-label="業種デザイン切替">
+        <button type="button" class="theme-tab" data-set-theme="salon">美容・ネイルサロン</button>
+        <button type="button" class="theme-tab" data-set-theme="clinic">整体・鍼灸治療院</button>
+        <button type="button" class="theme-tab" data-set-theme="pet">トリミングサロン</button>
+      </div>
+    </header>
 
-    <div class="grid">
-      <section class="phone" aria-label="LINE自動応答デモ">
-        <div class="phone-screen">
-          <div class="line-header">
-            <div>
-              <span id="line-shop-name">〇〇 公式LINE</span>
-              <small>応答時間：24時間自動受付</small>
+    <div class="showcase">
+      <!-- Interactive Smartphone -->
+      <section class="device-col" aria-label="スマホ動作プレビュー">
+        <div class="device-hint">▼ 下の6つのメニューをタップして自動返信をお試しください</div>
+        <div class="iphone">
+          <div class="screen">
+            <div class="talk-bar">
+              <div class="talk-bar-left">
+                <div class="shop-monogram mincho" id="monogram">S</div>
+                <div>
+                  <div class="talk-shop-title" id="phone-shop-name">〇〇 公式LINE</div>
+                  <span class="talk-status">24時間 自動ご案内中</span>
+                </div>
+              </div>
+              <span class="sample-pill en-serif">SAMPLE</span>
             </div>
-            <span style="font-size:11px;opacity:.85;">SAMPLE</span>
-          </div>
 
-          <div class="chat-area" id="chat-area">
-            <div class="msg bot" id="welcome-msg"></div>
-          </div>
+            <div class="chat-stream" id="chat-stream">
+              <span class="date-chip">Today</span>
+              <div class="bot-row">
+                <div class="bot-ava mincho" id="bot-ava-init">S</div>
+                <div class="bubble bot" id="welcome-bubble"></div>
+              </div>
+            </div>
 
-          <div class="rich-menu-bar">
-            <div class="rich-menu-caption">▼ リッチメニュー（6分割・タップで動作を確認）</div>
-            <div class="rich-grid" id="rich-grid"></div>
+            <div class="rich-menu">
+              <div class="rm-brand-bar">
+                <span class="en-serif" id="rm-caption">Official Concierge Menu</span>
+                <span>タップで自動案内</span>
+              </div>
+              <div class="rm-grid" id="rm-grid"></div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="panel">
-        <div class="card">
-          <h1 id="hero-heading">施術中・夜間のお問い合わせを、LINEが自動で受け止めます</h1>
-          <p class="lead" id="hero-sub">
-            お電話に出られない施術中や営業時間外でも、お客様がよく確認される「予約方法・メニュー料金・アクセス・キャンセル規定」をLINE上で即座にご案内できます。
+      <!-- Buyer & Audience Editorial Persuasion -->
+      <section class="story-col">
+        <div class="editorial-box">
+          <h2 class="mincho" id="story-heading">施術の手を止めず、お店の「品格」まで伝わる公式LINEに整えます</h2>
+          <p class="lead-copy" id="story-sub">
+            市販の派手なテンプレートではなく、個人サロン・治療院の落ち着いた空間に似合う上品な6分割メニューと、夜間の予約取りこぼしを防ぐ自動応答を一括で構築いたします。
           </p>
-          <ul class="points" id="benefit-list">
-            <li><strong>6分割リッチメニュー制作</strong>：お店の雰囲気に合わせた専用デザインを作成・設定します。</li>
-            <li><strong>よくある質問の自動応答</strong>：営業時間・駐車場・当日の持ち物・キャンセル規定を24時間自動案内。</li>
-            <li><strong>予約の取りこぼし防止</strong>：夜22時以降の「明日空いていますか？」に予約フォームへ即誘導。</li>
-            <li><strong>設定代行で手間ゼロ</strong>：ヒアリング内容をもとに、こちらで構築まで一括対応します（オンライン全国対応）。</li>
-          </ul>
+
+          <div class="dual-perspective">
+            <div class="persp-card">
+              <span class="persp-tag">お客様目線（受衆）</span>
+              <div class="persp-title mincho">夜23時でも気兼ねなく予約確認</div>
+              <div class="persp-body">
+                「電話するほどではないけれど空きや料金・駐車場を知りたい」というお客様が、トーク画面を開くだけで迷わず3秒で自己解決できます。
+              </div>
+            </div>
+            <div class="persp-card">
+              <span class="persp-tag">オーナー様目線（買単者）</span>
+              <div class="persp-title mincho">施術中の着信と返信疲れをゼロに</div>
+              <div class="persp-body">
+                目の前のお客様の施術に100%集中でき、同じ質問（場所・キャンセル規定・初回料金）を毎回手打ちで返信する負担から解放されます。
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="card">
-          <h2>料金プラン（モニター特別価格・税込）</h2>
-          <div class="plan-box">
-            <div class="plan-title">
-              <span>ライトプラン（初期構築一式）</span>
-              <span class="price">9,800円</span>
+        <div class="editorial-box">
+          <h2 class="mincho" style="font-size:17px;margin-bottom:12px;">初期構築プラン（買い切り・月額費用なし）</h2>
+
+          <div class="menu-price-list">
+            <div class="menu-plan">
+              <div class="menu-plan-top">
+                <span class="plan-name mincho">ライトプラン（初期構築一式）</span>
+                <span class="plan-yen mincho">9,800円 <small>（税込）</small></span>
+              </div>
+              <div class="plan-detail">
+                お店専用デザインの6分割リッチメニュー制作 ＋ 友だち追加あいさつ文 ＋ よくある質問・夜間自動応答設定（納期 3〜5営業日）
+              </div>
             </div>
-            <div class="plan-desc">6分割リッチメニュー作成 ＋ 友だち追加あいさつ文 ＋ よくある質問・夜間自動応答設定（納期3〜5営業日）</div>
-          </div>
-          <div class="plan-box">
-            <div class="plan-title">
-              <span>スタンダードプラン（予約導線・リピート強化）</span>
-              <span class="price">19,800円</span>
+
+            <div class="menu-plan">
+              <div class="menu-plan-top">
+                <span class="plan-name mincho">スタンダードプラン（予約導線・リピート設計）</span>
+                <span class="plan-yen mincho">19,800円 <small>（税込）</small></span>
+              </div>
+              <div class="plan-detail">
+                ライト一式 ＋ 予約フォーム連携 ＋ 無断キャンセル防止・事前リマインド文面作成 ＋ 納品後1ヶ月間の文言・配色微調整サポート
+              </div>
             </div>
-            <div class="plan-desc">ライトプラン内容 ＋ 予約フォーム整備 ＋ キャンセル防止・来店前リマインド文面作成 ＋ 1ヶ月間の微調整サポート</div>
           </div>
-          <div class="cta-note">
-            <strong>まずは貴店仕様の無料デモ案からご確認いただけます。</strong><br />
-            ご希望の場合は、お送りしたメールへ<strong>「希望」</strong>の一言だけご返信ください。内容をお伺いし、イメージ案を無料でお作りします。
+
+          <div class="cta-box">
+            <div class="cta-text">
+              <strong>まずは貴店名・メニューを入れた「無料デザイン試作」から</strong><br />
+              お送りしたメールへ<strong>「希望」</strong>とご返信いただくか、右のボタンから10秒でご依頼いただけます（試作後の見送りも自由です）。
+            </div>
+            <a id="cta-mailto" class="cta-btn" href="mailto:hxiuying960@gmail.com">貴店仕様の無料試作を依頼する →</a>
           </div>
         </div>
       </section>
     </div>
 
-    <footer class="operator">
-      <div><strong>安心予約サポート（オンライン全国対応）</strong> ／ 担当：黄（ファン）</div>
-      <div>Email：<a href="mailto:hxiuying960@gmail.com">hxiuying960@gmail.com</a> ／ 特定商取引法に基づく表記・プライバシーポリシー：<a href="./legal.html">こちらをご確認ください</a></div>
-      <div style="margin-top:4px;font-size:11.5px;">※本ページは完成イメージのサンプルです。実際のメニュー内容・料金・予約リンクは貴店の運用に合わせて個別に設定いたします。</div>
+    <footer class="foot-bar">
+      <span>安心予約サポート（オンライン全国対応） ／ 担当：黄（ファン） ／ <a href="mailto:hxiuying960@gmail.com">hxiuying960@gmail.com</a></span>
+      <span><a href="./">サービス一覧</a> ｜ <a href="./legal.html">特定商取引法に基づく表記・プライバシーポリシー</a></span>
     </footer>
   </div>
 
@@ -334,90 +606,131 @@
     (function () {
       var params = new URLSearchParams(window.location.search);
       var rawName = (params.get("name") || "").trim();
-      var shopName = rawName || "〇〇 サロン";
-      var type = (params.get("type") || "salon").toLowerCase();
+      var currentType = (params.get("type") || "salon").toLowerCase();
+      if (!["salon", "clinic", "pet"].includes(currentType)) currentType = "salon";
 
       var presets = {
         salon: {
-          fallbackName: "〇〇 サロン",
-          heading: "施術中・夜間の予約問い合わせを、LINEが自動で受け止めます",
-          sub: "お電話に出られない施術中や夜間のメッセージでも、お客様が知りたい「予約空き確認・メニュー料金・キャンセル規定・アクセス」をLINEで自動案内できます。",
-          welcome: "友だち追加ありがとうございます。\n{SHOP} 公式LINEです。\n\n施術中・営業時間外も、下のメニューから予約方法や料金・アクセスをすぐにご確認いただけます。",
+          defaultName: "Atelier Lino（サロン見本）",
+          heading: "施術の手を止めず、サロンの「世界観」まで伝わる公式LINEに整えます",
+          sub: "既製品の派手なバナーではなく、プライベートサロンの落ち着いた空間に馴染むベージュ＆リネン調の6分割メニューと、夜間・施術中の自動応答を一括で構築いたします。",
+          welcome: "友だち追加ありがとうございます。\n{SHOP} 公式LINEでございます。\n\n施術中や夜間でも、下のメニューから「ご予約・メニュー料金・アクセス」をいつでもご確認いただけます。",
           buttons: [
-            { label: "予約・空き確認", icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', q: "予約・空き確認", a: "ご予約ありがとうございます。\n24時間受付の予約ページより、空き状況の確認・ご予約が可能です。\n\n▶ ご予約フォーム（貴店の予約URLを設定）\n※当日予約・お急ぎのご相談はそのままメッセージをお送りください。施術終了後に返信いたします。" },
-            { label: "メニュー・料金", icon: '<path d="M4 6h16M4 12h16M4 18h10"/>', q: "メニュー・料金を知りたい", a: "【主なメニュー例（貴店に合わせて変更）】\n・初回カウンセリング＆施術：60分 〇〇円\n・定番コース：90分 〇〇円\n\n所要時間やオプションの詳細はメニュー表よりご覧いただけます。" },
-            { label: "来店前のご注意", icon: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>', q: "キャンセル規定や注意点は？", a: "【ご来店前のご案内】\n・ご予約の変更・キャンセルは前日18時までにご連絡をお願いいたします。\n・15分以上の遅刻の場合、施術内容が変更となる場合がございます。" },
-            { label: "アクセス・駐車場", icon: '<path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>', q: "アクセスと駐車場を教えて", a: "【アクセス】\n最寄駅から徒歩〇分（Googleマップリンクを設置）\n専用駐車場：〇台あり\n道に迷われた際はLINEでご連絡ください。" },
-            { label: "営業時間・定休", icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', q: "営業時間と定休日は？", a: "【営業時間】10:00〜20:00（最終受付 19:00）\n【定休日】不定休（毎月の営業カレンダーをこちらでご案内します）" },
-            { label: "お問合せ・相談", icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', q: "スタッフに相談したい", a: "ご相談内容をそのままトークへお送りください。\n確認次第、オーナーより個別にご返信いたします（通常24時間以内）。" }
+            { en: "01 Reserve", jp: "ご予約・空き状況", icon: '<rect x="3" y="4" width="18" height="17" rx="1.5"/><path d="M16 2.5v3M8 2.5v3M3 9.5h18"/>', q: "予約・空き状況を確認したい", a: "ご予約のご検討ありがとうございます。\n最新の空き状況は24時間WEB予約ページよりご確認いただけます。\n\n▶ WEB予約ページ（貴店のURLを設定）\n\nご希望メニューに迷われる場合は、①お名前 ②ご希望日時（第2希望まで）をこのままお送りください。施術後にオーナーよりお返事いたします。" },
+            { en: "02 Menu", jp: "メニュー・料金", icon: '<path d="M5 7h14M5 12h14M5 17h9"/>', q: "メニューと料金を見たい", a: "【主なメニュー・税込（貴店に合わせて作成）】\n・初回カウンセリング＋似合わせコース：〇〇円\n・定番メンテナンスコース（90分）：〇〇円\n\n所要時間やオプションの詳細はメニュー表リンクよりご覧いただけます。" },
+            { en: "03 Policy", jp: "ご来店前のお願い", icon: '<circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5M12 16h.01"/>', q: "キャンセルや遅刻について", a: "【心地よくお過ごしいただくためのお願い】\n・プライベートサロンのため、ご予約変更は前日18時までにご連絡をお願いいたします。\n・15分以上遅れられる場合、施術内容を一部調整させていただく場合がございます。" },
+            { en: "04 Access", jp: "アクセス・駐車場", icon: '<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>', q: "場所と駐車場を教えてください", a: "【アクセス】\n〇〇駅 〇番出口より徒歩〇分（Googleマップを開く）\n専用駐車場：店舗前に〇台ございます。\n当日道に迷われた際は、このままメッセージをお送りください。" },
+            { en: "05 Schedule", jp: "営業時間・定休日", icon: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/>', q: "営業時間と定休日は？", a: "【営業時間】10:00 〜 20:00（最終受付 18:30）\n【定休日】毎週〇曜日・不定休\n今月のお休みカレンダーもこちらでご案内しております。" },
+            { en: "06 Consult", jp: "事前ご相談", icon: '<path d="M20 15a2 2 0 0 1-2 2H8l-4 3.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/>', q: "事前に少し相談したいです", a: "デザインやお悩みのご相談など、このままトークへお気軽にお送りください（お写真の添付も可能です）。\n施術が落ち着き次第、担当より丁寧にお返事いたします。" }
           ]
         },
         clinic: {
-          fallbackName: "〇〇 整体・鍼灸院",
-          heading: "施術中に出られない電話・夜間の初診相談をLINEで自動受付",
-          sub: "お一人・少人数運営の整体院・鍼灸整骨院様向けに、初診予約・料金案内・服装や持ち物・アクセスを24時間自動案内できるLINE構築を行います。",
-          welcome: "友だち追加ありがとうございます。\n{SHOP} 公式LINEです。\n\n施術中でお電話に出られない時間帯でも、下のボタンからご予約・料金・初診時のご案内を確認いただけます。",
+          defaultName: "和漢鍼灸・整体院（見本）",
+          heading: "施術中の電話対応をなくし、初診の患者様が安心できる公式LINEを構築します",
+          sub: "お一人・少人数運営の整体院・鍼灸整骨院様向けに、清潔感と信頼感のある和モダン6分割メニューと、初診予約・服装案内・アクセスの24時間自動応答を整えます。",
+          welcome: "ご登録ありがとうございます。\n{SHOP} 公式LINEです。\n\n施術中でお電話に出られない時間帯でも、下のメニューから「初診予約・施術料金・服装のご案内」をすぐにご確認いただけます。",
           buttons: [
-            { label: "初診・再診予約", icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', q: "予約したいです", a: "ご予約のご連絡ありがとうございます。\nご希望の日時（第2希望まで）と、お困りの症状をトークへお送りいただくか、予約フォームよりお選びください。\n\n施術の合間に確認し、折り返し確定のご連絡を差し上げます。" },
-            { label: "施術メニュー", icon: '<path d="M4 6h16M4 12h16M4 18h10"/>', q: "料金と施術時間を教えて", a: "【施術メニュー例（貴院に合わせて調整）】\n・初回検査＋施術（約60分）：〇〇円\n・2回目以降メンテナンス（約45分）：〇〇円\n\n保険適用や回数券の有無も分かりやすく記載できます。" },
-            { label: "服装・キャンセル", icon: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>', q: "服装やキャンセル規定は？", a: "【ご来院前のご案内】\n・動きやすい服装でお越しください（お着替えのご用意もございます）。\n・ご予約の変更・キャンセルは前日までにご連絡をお願いいたします。" },
-            { label: "アクセス・駐車場", icon: '<path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>', q: "場所と駐車場について", a: "【アクセス・駐車場】\n住所・Googleマップ・駐車スペースのご案内をワンタップで表示できます。" },
-            { label: "受付時間・休診", icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', q: "受付時間と休診日は？", a: "【受付時間】9:00〜12:30 / 15:00〜20:00\n【休診日】日曜・祝日（臨時休診もLINEでお知らせできます）" },
-            { label: "症状の事前相談", icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', q: "事前に相談したい", a: "お悩みの症状や通院のご相談をそのままメッセージでお送りください。確認後、院長よりご返信いたします。" }
+            { en: "01 Booking", jp: "初診・再診予約", icon: '<rect x="3" y="4" width="18" height="17" rx="1.5"/><path d="M16 2.5v3M8 2.5v3M3 9.5h18"/>', q: "予約をお願いしたいです", a: "ご予約のご連絡ありがとうございます。\n①お名前 ②お困りの症状（肩こり・腰痛など簡単に） ③ご希望日時（第2希望まで）をこのままトークへお送りいただくか、予約フォームよりお選びください。\n\n施術の合間に確認し、折り返し確定のご連絡を差し上げます。" },
+            { en: "02 Treatment", jp: "施術内容・料金", icon: '<path d="M5 7h14M5 12h14M5 17h9"/>', q: "初診料金と時間を知りたい", a: "【施術料金の目安（貴院に合わせて記載）】\n・初回 カウンセリング＋全身調整（約60分）：〇〇円\n・2回目以降 施術（約45分）：〇〇円\n\n無理な回数券の勧誘などは一切ございませんので安心してご来院ください。" },
+            { en: "03 First Visit", jp: "服装・ご来院案内", icon: '<circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5M12 16h.01"/>', q: "当日の服装や注意点は？", a: "【初めてご来院される方へ】\n・締め付けの少ない動きやすい服装でお越しください（院内にお着替えのご用意もございます）。\n・ご予約の変更は前日までにご連絡をお願いいたします。" },
+            { en: "04 Access", jp: "地図・駐車場", icon: '<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>', q: "院の場所と駐車場について", a: "【アクセス・駐車場】\n住所：〇〇県〇〇市〇〇（Googleマップリンクを設置）\n院の前に専用駐車場〇台分をご用意しております。" },
+            { en: "05 Hours", jp: "受付時間・休診日", icon: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/>', q: "受付時間と休診日を教えて", a: "【受付時間】9:00〜12:30 ／ 15:00〜20:00\n【休診日】日曜・祝日（土曜も受付しております）" },
+            { en: "06 Symptom", jp: "症状の事前相談", icon: '<path d="M20 15a2 2 0 0 1-2 2H8l-4 3.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/>', q: "自分の症状でも診てもらえますか？", a: "現在の症状やご不安な点をこのままメッセージでお送りください。\n確認の上、院長より直接ご返信いたします（通常当日〜翌営業日以内）。" }
           ]
         },
         pet: {
-          fallbackName: "〇〇 トリミングサロン",
-          heading: "トリミング中で電話に出られない時の予約・問い合わせをLINE自動化",
-          sub: "ワンちゃんのお手入れ中で電話対応が難しい時間帯でも、予約受付・犬種別料金・予防接種証明のご案内をLINEが自動で対応します。",
-          welcome: "友だち追加ありがとうございます。\n{SHOP} 公式LINEです。\n\nトリミング中でお電話に出られない時間帯でも、下のメニューからご予約やご利用案内をご確認いただけます。",
+          defaultName: "Dog Salon Muku（見本）",
+          heading: "わんちゃんの施術中に手を離さず、飼い主様へ丁寧に自動案内できるLINEへ",
+          sub: "ドライヤー中やカット中で電話に出られない個人トリミングサロン様向けに、温かみのある6分割メニューと犬種別料金・ワクチン証明案内の自動応答を構築します。",
+          welcome: "友だち追加ありがとうございます！\n{SHOP} 公式LINEです🐾\n\nトリミング中でお電話に出られない時も、下のボタンからご予約や犬種別料金・初回のお持ち物をご確認いただけます。",
           buttons: [
-            { label: "トリミング予約", icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', q: "トリミングの予約をしたい", a: "ご予約ありがとうございます。\n①お名前 ②犬種・わんちゃんのお名前 ③ご希望日時・コース をトークへお送りください。\n確認次第、折り返しご連絡いたします。" },
-            { label: "犬種別料金表", icon: '<path d="M4 6h16M4 12h16M4 18h10"/>', q: "料金表を見せてください", a: "【料金目安（貴店に合わせて記載）】\n・小型犬シャンプーコース：〇〇円〜\n・カットコース：〇〇円〜\n毛玉料金・オプション等も整理して表示できます。" },
-            { label: "初回のご持ち物", icon: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>', q: "初めて利用時の注意点は？", a: "【初回ご利用時のお願い】\n・1年以内の狂犬病・混合ワクチン接種証明書をご持参ください。\n・ご予約変更は前日までにご連絡をお願いいたします。" },
-            { label: "アクセス・駐車場", icon: '<path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>', q: "場所と駐車場は？", a: "【アクセス・駐車場】\nお店の地図・駐車場の場所をワンタップでご案内できます。" },
-            { label: "営業時間・定休", icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', q: "営業時間を教えて", a: "【営業時間】9:30〜18:00\n【定休日】水曜・不定休（毎月の空きカレンダー配信も可能です）" },
-            { label: "お問合せ", icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', q: "相談したいことがあります", a: "気になることがございましたらそのままメッセージをお送りください。施術が落ち着き次第お返事いたします。" }
+            { en: "01 Grooming", jp: "トリミング予約", icon: '<rect x="3" y="4" width="18" height="17" rx="1.5"/><path d="M16 2.5v3M8 2.5v3M3 9.5h18"/>', q: "トリミングの予約をしたいです", a: "ご予約ありがとうございます！\n①飼い主様のお名前 ②わんちゃんのお名前・犬種・年齢 ③ご希望コースと日時（第2希望まで）をトークへお送りください。\nお手入れが落ち着き次第、折り返し確定のお返事をいたします。" },
+            { en: "02 Price", jp: "犬種別コース料金", icon: '<path d="M5 7h14M5 12h14M5 17h9"/>', q: "犬種別の料金表を見たい", a: "【コース料金目安（貴店の料金表を設定）】\n・シャンプーコース（爪切り・耳掃除込）：〇〇円〜\n・シャンプー＆カットコース：〇〇円〜\n犬種ごとの詳細一覧も画像またはリンクで分かりやすく表示できます。" },
+            { en: "03 Guide", jp: "初回のお持ち物", icon: '<circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5M12 16h.01"/>', q: "初めて利用する時の持ち物は？", a: "【初回ご利用時のお願い】\n・1年以内の「狂犬病」および「混合ワクチン」接種証明書をご持参（または事前に写真送付）ください。\n・体調が優れない場合は無理をせず前日までにご変更をご相談ください。" },
+            { en: "04 Access", jp: "お店・駐車スペース", icon: '<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>', q: "場所と駐車場について", a: "【アクセス・駐車場】\nお店の場所（Googleマップ）と、お車での送迎用駐車スペースをご案内いたします。" },
+            { en: "05 Calendar", jp: "営業時間・空き枠", icon: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/>', q: "営業時間と定休日は？", a: "【営業時間】9:30 〜 18:00（完全予約制）\n【定休日】毎週〇曜・不定休\n今月の空き枠お知らせ配信にも対応可能です。" },
+            { en: "06 Message", jp: "オーナーへ相談", icon: '<path d="M20 15a2 2 0 0 1-2 2H8l-4 3.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/>', q: "毛玉や皮膚のことで相談したい", a: "わんちゃんの皮膚の状態やカットのご希望など、このままメッセージ（お写真もOK）でお送りください。トリマーより個別にお返事いたします。" }
           ]
         }
       };
 
-      var cfg = presets[type] || presets.salon;
-      if (!rawName) shopName = cfg.fallbackName;
+      function getInitial(str) {
+        var c = (str || "S").replace(/[【】「」『』（）()\s]/g, "");
+        return c ? c.charAt(0).toUpperCase() : "S";
+      }
 
-      document.title = shopName + " 様｜LINE自動応答サンプル｜安心予約サポート";
-      document.getElementById("banner-title").textContent = shopName + " 様 専用｜LINE自動応答・リッチメニュー完成イメージ";
-      document.getElementById("line-shop-name").textContent = shopName + " 公式LINE";
-      document.getElementById("hero-heading").textContent = cfg.heading;
-      document.getElementById("hero-sub").textContent = cfg.sub;
-      document.getElementById("welcome-msg").textContent = cfg.welcome.replace("{SHOP}", shopName);
+      function renderTheme(type) {
+        currentType = type;
+        document.body.setAttribute("data-theme", type);
+        var cfg = presets[type] || presets.salon;
+        var shopName = rawName || cfg.defaultName;
+        var mono = getInitial(shopName);
 
-      var chat = document.getElementById("chat-area");
-      var grid = document.getElementById("rich-grid");
-
-      cfg.buttons.forEach(function (btn, idx) {
-        var el = document.createElement("button");
-        el.type = "button";
-        el.className = "rich-btn";
-        el.innerHTML = '<svg viewBox="0 0 24 24">' + btn.icon + '</svg><span>' + btn.label + '</span>';
-        el.addEventListener("click", function () {
-          Array.prototype.forEach.call(grid.children, function (c) { c.classList.remove("active"); });
-          el.classList.add("active");
-
-          var u = document.createElement("div");
-          u.className = "msg user";
-          u.textContent = btn.q;
-          chat.appendChild(u);
-
-          var b = document.createElement("div");
-          b.className = "msg bot";
-          b.textContent = btn.a;
-          chat.appendChild(b);
-
-          chat.scrollTop = chat.scrollHeight;
+        document.querySelectorAll(".theme-tab").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-theme") === type);
         });
-        grid.appendChild(el);
+
+        document.title = shopName + " 様｜LINE自動受付・メニューデザイン見本｜安心予約サポート";
+        document.getElementById("page-heading").textContent = shopName + " 様 専用｜LINE自動受付・リッチメニュー見本";
+        document.getElementById("phone-shop-name").textContent = shopName;
+        document.getElementById("monogram").textContent = mono;
+        document.getElementById("story-heading").textContent = cfg.heading;
+        document.getElementById("story-sub").textContent = cfg.sub;
+
+        var stream = document.getElementById("chat-stream");
+        stream.innerHTML = '<span class="date-chip">Today</span>' +
+          '<div class="bot-row">' +
+            '<div class="bot-ava mincho">' + mono + '</div>' +
+            '<div class="bubble bot">' + cfg.welcome.replace("{SHOP}", shopName) + '</div>' +
+          '</div>';
+
+        var grid = document.getElementById("rm-grid");
+        grid.innerHTML = "";
+        cfg.buttons.forEach(function (b) {
+          var tile = document.createElement("button");
+          tile.type = "button";
+          tile.className = "rm-tile";
+          tile.innerHTML =
+            '<span class="rm-en en-serif">' + b.en + '</span>' +
+            '<svg viewBox="0 0 24 24">' + b.icon + '</svg>' +
+            '<span class="rm-jp mincho">' + b.jp + '</span>';
+          tile.addEventListener("click", function () {
+            Array.prototype.forEach.call(grid.children, function (c) { c.classList.remove("active"); });
+            tile.classList.add("active");
+
+            var now = new Date();
+            var hh = String(now.getHours()).padStart(2, "0");
+            var mm = String(now.getMinutes()).padStart(2, "0");
+
+            var uRow = document.createElement("div");
+            uRow.className = "user-row";
+            uRow.innerHTML = '<div class="read-meta">既読<br>' + hh + ':' + mm + '</div><div class="bubble user"></div>';
+            uRow.querySelector(".bubble.user").textContent = b.q;
+            stream.appendChild(uRow);
+
+            var bRow = document.createElement("div");
+            bRow.className = "bot-row";
+            bRow.innerHTML = '<div class="bot-ava mincho">' + mono + '</div><div class="bubble bot"></div>';
+            bRow.querySelector(".bubble.bot").textContent = b.a;
+            stream.appendChild(bRow);
+
+            stream.scrollTop = stream.scrollHeight;
+          });
+          grid.appendChild(tile);
+        });
+
+        var subj = encodeURIComponent("【無料デザイン試作希望】" + shopName + "（LINE初期構築）");
+        var body = encodeURIComponent("希望\n\n店舗・院名：" + shopName + "\n（※このまま送信してください。折り返しメニュー試作用の簡単な3問をお送りいたします）");
+        document.getElementById("cta-mailto").href = "mailto:hxiuying960@gmail.com?subject=" + subj + "&body=" + body;
+      }
+
+      document.querySelectorAll(".theme-tab").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          renderTheme(btn.getAttribute("data-set-theme"));
+        });
       });
+
+      renderTheme(currentType);
     })();
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e6e2fde9e3494f819a7044f37e4914b3"}'></script><!-- End Cloudflare Web Analytics -->

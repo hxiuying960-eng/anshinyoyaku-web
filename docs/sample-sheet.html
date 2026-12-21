@@ -3,319 +3,654 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>宿泊ルール4言語案内シート（A4サンプル）｜安心予約サポート</title>
+  <title>宿泊ルール4言語案内シート（A4見本）｜安心予約サポート</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --desk: #e9e9ec;
-      --paper: #ffffff;
-      --ink: #1a1a1a;
-      --muted: #6b6b6b;
-      --line: #d4d4d4;
-      --accent: #9b2c2c;
+      --tatami-ash: #e4e0d8;
+      --washi: #fcfbf7;
+      --washi-tint: #f5f2ea;
+      --sumi: #1c1b19;
+      --sumi-soft: #46433e;
+      --nezumi: #767168;
+      --keisen: #d2cdc2;
+      --keisen-dark: #32302c;
+      --bengara: #8f3529;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px 12px 48px;
-      background: var(--desk);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
-      line-height: 1.45;
+      padding: 22px 14px 56px;
+      background-color: var(--tatami-ash);
+      background-image: radial-gradient(rgba(28, 27, 25, 0.04) 1px, transparent 0);
+      background-size: 16px 16px;
+      color: var(--sumi);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-    .toolbar {
-      max-width: 794px;
-      margin: 0 auto 16px;
-      background: #1a1a1a;
-      color: #fff;
-      padding: 12px 16px;
-      border-radius: 8px;
+    .mincho {
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", Georgia, serif;
+    }
+
+    /* Top Preview Bar */
+    .preview-bar {
+      max-width: 800px;
+      margin: 0 auto 18px;
+      background: #23211e;
+      color: #f4f1ea;
+      padding: 11px 18px;
+      border-radius: 4px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
+      gap: 12px;
+      font-size: 12.5px;
+      letter-spacing: 0.03em;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
     }
-    .toolbar button {
-      background: var(--accent);
+    .preview-bar .tag {
+      display: inline-block;
+      border: 1px solid rgba(244,241,234,0.35);
+      padding: 2px 8px;
+      font-size: 11px;
+      margin-right: 8px;
+      letter-spacing: 0.08em;
+    }
+    .preview-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-print {
+      background: transparent;
+      color: #f4f1ea;
+      border: 1px solid rgba(244,241,234,0.5);
+      padding: 6px 13px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .btn-print:hover { background: rgba(255,255,255,0.1); }
+    .btn-ask {
+      background: var(--bengara);
       color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 8px 14px;
+      text-decoration: none;
+      padding: 6px 14px;
       font-size: 12px;
       font-weight: 700;
-      cursor: pointer;
+      letter-spacing: 0.04em;
     }
+
+    /* A4 Washi Sheet */
     .sheet {
       position: relative;
-      max-width: 794px;
+      max-width: 800px;
       margin: 0 auto;
-      background: var(--paper);
-      border: 1px solid #bdbdbd;
-      padding: 36px 40px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      background: var(--washi);
+      padding: 34px 42px 30px;
+      border: 1px solid #c9c3b6;
+      box-shadow: 0 18px 44px rgba(28, 25, 20, 0.12), 0 2px 6px rgba(28, 25, 20, 0.06);
     }
-    .sample-stamp {
+    /* Inner traditional double frame */
+    .sheet-inner {
+      border: 1px solid var(--keisen-dark);
+      padding: 24px 28px 20px;
+      position: relative;
+    }
+    .sheet-inner::before {
+      content: "";
       position: absolute;
-      top: 22px;
-      right: 28px;
-      border: 1.5px solid var(--accent);
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      padding: 3px 9px;
+      inset: 3px;
+      border: 0.5px solid var(--keisen);
+      pointer-events: none;
+    }
+
+    /* Carved Hanko Sample Seal */
+    .hanko {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 46px;
+      height: 46px;
+      border: 2px solid var(--bengara);
       border-radius: 3px;
-    }
-    .header {
-      border-top: 4px solid var(--ink);
-      border-bottom: 1.5px solid var(--ink);
-      padding: 12px 0 12px;
-      margin-bottom: 18px;
-    }
-    .kicker {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    h1 {
-      margin: 4px 0 2px;
-      font-size: 22px;
-      line-height: 1.25;
-    }
-    .sub-jp {
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .rule-list {
+      color: var(--bengara);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.08em;
+      transform: rotate(-5deg);
+      opacity: 0.86;
+      background: rgba(252, 251, 247, 0.88);
+      z-index: 2;
     }
-    .rule {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 11px 14px;
-      background: #ffffff;
+    .hanko small { font-size: 8px; letter-spacing: 0.05em; font-weight: 600; }
+
+    /* Architectural Koshi Lattice Masthead */
+    .masthead {
+      text-align: center;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1.5px solid var(--keisen-dark);
+      position: relative;
     }
-    .icon-box {
-      width: 34px;
-      height: 34px;
-      border: 1.5px solid var(--ink);
-      border-radius: 6px;
+    .koshi-ornament {
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      gap: 10px;
+      margin-bottom: 8px;
+      color: var(--bengara);
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .koshi-line {
+      width: 38px;
+      height: 1px;
+      background: var(--bengara);
+      opacity: 0.6;
+    }
+    .shop-name {
+      margin: 2px 0 6px;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--sumi);
+      line-height: 1.3;
+    }
+    .welcome-sub {
+      font-size: 11.5px;
+      color: var(--sumi-soft);
+      letter-spacing: 0.04em;
+    }
+    .welcome-en {
+      font-size: 11px;
+      color: var(--nezumi);
+      letter-spacing: 0.06em;
       margin-top: 2px;
     }
-    .icon-box svg {
+
+    /* Editorial Rules Table */
+    .rules-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+    .rule-row {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 14px;
+      padding: 13px 4px;
+      border-bottom: 1px solid var(--keisen);
+      align-items: start;
+    }
+    .rule-row:last-child { border-bottom: 1.5px solid var(--keisen-dark); }
+
+    .rule-num-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding-top: 2px;
+    }
+    .rule-num {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--bengara);
+      font-weight: 700;
+    }
+    .rule-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--keisen-dark);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rule-icon svg {
       width: 20px;
       height: 20px;
-      stroke: var(--ink);
+      stroke: var(--sumi);
       fill: none;
-      stroke-width: 1.8;
+      stroke-width: 1.5;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
-    .rule-body { flex: 1; min-width: 0; }
-    .rule-en {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 5px;
+
+    .rule-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
     }
-    .langs {
+    .rule-en {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--sumi);
+      letter-spacing: 0.01em;
+      line-height: 1.38;
+    }
+    .rule-jp-tag {
+      font-size: 10.5px;
+      color: var(--nezumi);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      border-bottom: 1px dotted var(--keisen);
+    }
+
+    .sub-langs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      font-size: 12px;
-      color: #2b2b2b;
-      margin-bottom: 4px;
-    }
-    .lang-tag {
-      font-weight: 700;
-      color: var(--accent);
-      margin-right: 3px;
-    }
-    .rule-jp {
-      font-size: 10.5px;
-      color: var(--muted);
-    }
-    .note-box {
-      margin-top: 14px;
-      padding: 9px 12px;
-      border: 1px dashed #999;
-      border-left: 3px solid var(--accent);
+      gap: 10px;
+      background: var(--washi-tint);
+      padding: 7px 10px;
+      border-left: 2px solid var(--keisen-dark);
       font-size: 11.5px;
-      color: var(--ink);
+      color: var(--sumi-soft);
+      line-height: 1.45;
     }
-    .footer {
-      margin-top: 16px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
+    .sub-langs > div {
+      padding-right: 6px;
+    }
+    .lang-pill {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--sumi);
+      border: 1px solid #b8b1a3;
+      background: #fff;
+      padding: 0 4px;
+      margin-right: 5px;
+      vertical-align: 1px;
+    }
+
+    /* Guesthouse Utility Strip (Wi-Fi + Check-out/Emergency) */
+    .utility-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .util-box {
+      border: 1px solid var(--keisen-dark);
+      background: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .util-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--bengara);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .util-main {
+      font-size: 12px;
+      color: var(--sumi);
+      line-height: 1.5;
+    }
+    .util-main code {
+      font-family: ui-monospace, Consolas, monospace;
+      font-weight: 700;
+      background: var(--washi-tint);
+      padding: 1px 5px;
+      font-size: 12px;
+    }
+    .qr-mock {
+      width: 52px;
+      height: 52px;
+      border: 1px solid var(--keisen-dark);
+      padding: 4px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+    }
+    .qr-mock svg { width: 100%; height: 100%; fill: var(--sumi); }
+
+    .sheet-foot {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: var(--nezumi);
+      letter-spacing: 0.06em;
+    }
+
+    /* Buyer Conversion Card Below Sheet */
+    .buyer-card {
+      max-width: 800px;
+      margin: 22px auto 0;
+      background: #fff;
+      border: 1px solid #cfc9bc;
+      padding: 22px 26px;
+      box-shadow: 0 6px 20px rgba(28, 25, 20, 0.06);
+    }
+    .buyer-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--keisen);
+    }
+    .buyer-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .price-tag {
+      font-size: 13px;
+      color: var(--sumi-soft);
+    }
+    .price-tag strong {
+      font-size: 20px;
+      color: var(--bengara);
+      font-weight: 700;
+    }
+    .buyer-points {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      color: var(--sumi-soft);
+    }
+    .buyer-point {
+      background: var(--washi);
+      border-left: 2.5px solid var(--bengara);
+      padding: 8px 12px;
+    }
+    .buyer-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--washi-tint);
+      padding: 14px 16px;
+      border: 1px solid var(--keisen);
+    }
+    .cta-btn-main {
+      display: inline-block;
+      background: var(--bengara);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 20px;
+      letter-spacing: 0.05em;
+    }
+    .cta-btn-main:hover { opacity: 0.92; }
+    .meta-links {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: var(--nezumi);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px;
-      font-size: 10.5px;
-      color: var(--muted);
     }
-    .operator {
-      max-width: 794px;
-      margin: 18px auto 0;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 16px 20px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .operator h2 {
-      margin: 0 0 6px;
-      font-size: 14px;
-      color: var(--ink);
-    }
-    .operator a { color: var(--accent); font-weight: 600; }
-    @media (max-width: 640px) {
-      .sheet { padding: 20px 16px; }
-      .langs { grid-template-columns: 1fr; gap: 4px; }
-      .sample-stamp { position: static; display: inline-block; margin-bottom: 8px; }
+    .meta-links a { color: var(--sumi); }
+
+    body.clean-mode .preview-bar,
+    body.clean-mode .hanko,
+    body.clean-mode .buyer-card { display: none !important; }
+
+    @media (max-width: 680px) {
+      .sheet { padding: 16px; }
+      .sheet-inner { padding: 18px 14px; }
+      .rule-row { grid-template-columns: 1fr; gap: 8px; }
+      .rule-num-col { flex-direction: row; justify-content: flex-start; }
+      .sub-langs { grid-template-columns: 1fr; gap: 6px; }
+      .utility-grid { grid-template-columns: 1fr; }
+      .hanko { top: 10px; right: 10px; width: 40px; height: 40px; font-size: 10px; }
     }
     @media print {
-      @page { size: A4 portrait; margin: 10mm; }
-      body { background: #fff; padding: 0; }
-      .toolbar, .operator { display: none !important; }
-      .sheet { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+      @page { size: A4 portrait; margin: 9mm; }
+      body { background: #fff; background-image: none; padding: 0; }
+      .preview-bar, .buyer-card { display: none !important; }
+      .sheet { border: none; box-shadow: none; padding: 0; max-width: 100%; background: #fff; }
+      .sheet-inner { padding: 18px 22px; }
     }
   </style>
 </head>
 <body>
-  <div class="toolbar">
-    <span><strong>完成イメージ（A4・モノクロ印刷対応）</strong>｜施設名・時間・ルールは貴施設に合わせて調整します</span>
-    <button type="button" onclick="window.print()">A4印刷 / PDF保存を試す</button>
+  <div class="preview-bar">
+    <div>
+      <span class="tag">A4 PRINTABLE</span>
+      <span>和紙・木目調の空間にも馴染む館内掲示デザイン（モノクロ印刷でも美しく仕上がります）</span>
+    </div>
+    <div class="preview-actions">
+      <button type="button" class="btn-print" onclick="window.print()">印刷プレビューを見る</button>
+      <a id="top-mailto" class="btn-ask" href="mailto:hxiuying960@gmail.com">無料試作を依頼する</a>
+    </div>
   </div>
 
   <main class="sheet">
-    <div class="sample-stamp">SAMPLE</div>
-    <header class="header">
-      <div class="kicker">Welcome — House Rules &amp; Stay Guide</div>
-      <h1 id="shop-title">〇〇 ゲストハウス（施設名サンプル）</h1>
-      <div class="sub-jp">ご宿泊ありがとうございます。快適にお過ごしいただくため、館内ルールのご確認をお願いいたします。（記載内容はサンプルです）</div>
-    </header>
+    <div class="sheet-inner">
+      <div class="hanko mincho" aria-label="見本">
+        <span>見本</span>
+        <small>SAMPLE</small>
+      </div>
 
-    <section class="rule-list">
-      <article class="rule">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <header class="masthead">
+        <div class="koshi-ornament">
+          <span class="koshi-line"></span>
+          <span>House Manual &amp; Stay Etiquette</span>
+          <span class="koshi-line"></span>
         </div>
-        <div class="rule-body">
-          <div class="rule-en">1. Check-in: 15:00–21:00 / Check-out: by 10:00 (Luggage storage available)</div>
-          <div class="langs">
-            <div><span class="lang-tag">[한국어]</span>체크인 15:00~21:00 / 체크아웃 10:00까지 (짐 보관 가능)</div>
-            <div><span class="lang-tag">[繁體]</span>入住 15:00–21:00／退房 10:00 前（可寄放行李）</div>
-            <div><span class="lang-tag">[简体]</span>入住 15:00–21:00／退房 10:00 前（可寄存行李）</div>
+        <h1 id="shop-title" class="shop-name mincho">〇〇 ゲストハウス</h1>
+        <div class="welcome-sub mincho">本日はご宿泊いただき誠にありがとうございます。皆様に心地よくお過ごしいただくためのお願いです。</div>
+        <div class="welcome-en">Welcome to our house. Kindly review these five guidelines for a pleasant and comfortable stay.</div>
+      </header>
+
+      <section class="rules-wrap">
+        <article class="rule-row">
+          <div class="rule-num-col">
+            <span class="rule-num mincho">一 / 01</span>
+            <div class="rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.8l3.2 1.8"/></svg>
+            </div>
           </div>
-          <div class="rule-jp">日本語確認：チェックイン・アウト／荷物預かり</div>
-        </div>
-      </article>
-
-      <article class="rule">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M4 16v2h16v-2c0-2-3-3-6-3l-2-5H7l-1 4c-1.5.5-2 2-2 4z"/><path d="M3 3l18 18"/></svg>
-        </div>
-        <div class="rule-body">
-          <div class="rule-en">2. Please remove your shoes at the entrance. No outdoor shoes inside.</div>
-          <div class="langs">
-            <div><span class="lang-tag">[한국어]</span>현관에서 신발을 벗어 주세요. 실내는 신발 착용 금지입니다.</div>
-            <div><span class="lang-tag">[繁體]</span>請於玄關脫鞋，室內請勿穿著外出鞋。</div>
-            <div><span class="lang-tag">[简体]</span>请在玄关脱鞋，室内请勿穿外出鞋。</div>
+          <div>
+            <div class="rule-top">
+              <div class="rule-en">Check-in: 15:00 – 21:00 &nbsp;/&nbsp; Check-out: by 10:00</div>
+              <span class="rule-jp-tag">チェックイン・アウト時間</span>
+            </div>
+            <div class="sub-langs">
+              <div><span class="lang-pill">KR</span>체크인 15:00~21:00 / 체크아웃 10:00까지 (짐 보관 가능)</div>
+              <div><span class="lang-pill">繁</span>入住 15:00–21:00 ／ 退房 10:00 前（可寄放行李）</div>
+              <div><span class="lang-pill">簡</span>入住 15:00–21:00 ／ 退房 10:00 前（可寄存行李）</div>
+            </div>
           </div>
-          <div class="rule-jp">日本語確認：玄関での土足厳禁</div>
-        </div>
-      </article>
+        </article>
 
-      <article class="rule">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/></svg>
-        </div>
-        <div class="rule-body">
-          <div class="rule-en">3. Quiet hours are from 22:00 to 07:00. Please keep voices and phone calls low.</div>
-          <div class="langs">
-            <div><span class="lang-tag">[한국어]</span>22:00~07:00는 정숙 시간입니다. 대화와 통화는 조용히 부탁드립니다.</div>
-            <div><span class="lang-tag">[繁體]</span>22:00–07:00 為夜間安靜時段，請放低交談與通話音量。</div>
-            <div><span class="lang-tag">[简体]</span>22:00–07:00 为夜间安静时段，请放低交谈与通话音量。</div>
+        <article class="rule-row">
+          <div class="rule-num-col">
+            <span class="rule-num mincho">二 / 02</span>
+            <div class="rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M6 15c0-2.5 2-4 5-4h3l2-4h3l1 5c0 1.7-1.3 3-3 3H6z"/><path d="M5 5l14 14"/></svg>
+            </div>
           </div>
-          <div class="rule-jp">日本語確認：22時以降の静粛時間</div>
-        </div>
-      </article>
-
-      <article class="rule">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M2 15h14v3H2z"/><path d="M19 15v3"/><path d="M18 10c0-2-2-2-2-4"/><path d="M3 3l18 18"/></svg>
-        </div>
-        <div class="rule-body">
-          <div class="rule-en">4. Strictly non-smoking throughout the entire building (including e-cigarettes).</div>
-          <div class="langs">
-            <div><span class="lang-tag">[한국어]</span>관내 전체 금연입니다(전자담배 포함).</div>
-            <div><span class="lang-tag">[繁體]</span>全館禁止吸菸（含電子菸）。</div>
-            <div><span class="lang-tag">[简体]</span>全馆禁止吸烟（含电子烟）。</div>
+          <div>
+            <div class="rule-top">
+              <div class="rule-en">Shoes Off Indoors — Please leave outdoor shoes at the entrance (Genkan).</div>
+              <span class="rule-jp-tag">玄関での土足厳禁</span>
+            </div>
+            <div class="sub-langs">
+              <div><span class="lang-pill">KR</span>현관에서 신발을 벗어 주세요. 객실 및 관내는 실내용 슬리퍼를 이용해 주세요.</div>
+              <div><span class="lang-pill">繁</span>請於玄關脫鞋並換穿室內拖鞋，請勿穿著外出鞋入內。</div>
+              <div><span class="lang-pill">簡</span>请在玄关脱鞋并换穿室内拖鞋，请勿穿外出鞋进入室内。</div>
+            </div>
           </div>
-          <div class="rule-jp">日本語確認：館内全面禁煙（電子タバコ含む）</div>
-        </div>
-      </article>
+        </article>
 
-      <article class="rule">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>
-        </div>
-        <div class="rule-body">
-          <div class="rule-en">5. Please separate burnable trash, plastic bottles, and cans into the labeled bins.</div>
-          <div class="langs">
-            <div><span class="lang-tag">[한국어]</span>가연성 쓰레기(타는 쓰레기), 페트병, 캔은 표시된 분리수거함에 넣어 주세요.</div>
-            <div><span class="lang-tag">[繁體]</span>請將可燃垃圾、寶特瓶與鐵鋁罐分類投入標示垃圾桶。</div>
-            <div><span class="lang-tag">[简体]</span>请将可燃垃圾、塑料瓶与易拉罐分类投入对应垃圾桶。</div>
+        <article class="rule-row">
+          <div class="rule-num-col">
+            <span class="rule-num mincho">三 / 03</span>
+            <div class="rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 14.5A7.5 7.5 0 0 1 9.5 4a7.5 7.5 0 1 0 10.5 10.5z"/></svg>
+            </div>
           </div>
-          <div class="rule-jp">日本語確認：ゴミ分別のお願い</div>
-        </div>
-      </article>
-    </section>
+          <div>
+            <div class="rule-top">
+              <div class="rule-en">Quiet Hours: 22:00 – 07:00 — Kindly keep voices, luggage noise, and calls low.</div>
+              <span class="rule-jp-tag">夜間の静粛・近隣配慮</span>
+            </div>
+            <div class="sub-langs">
+              <div><span class="lang-pill">KR</span>22:00~07:00는 정숙 시간입니다. 대화・통화・캐리어 소리에 배려 부탁드립니다.</div>
+              <div><span class="lang-pill">繁</span>22:00–07:00 為夜間安靜時段，請放低交談、通話與整理行李音量。</div>
+              <div><span class="lang-pill">簡</span>22:00–07:00 为夜间安静时段，请放低交谈、通话与整理行李音量。</div>
+            </div>
+          </div>
+        </article>
 
-    <div class="note-box">
-      <strong>Wi-Fi / Emergency Contact（サンプル欄）：</strong> Wi-Fi ID・パスワードや緊急連絡先、周辺のコンビニ・飲食店の案内もご希望に合わせて1枚に収められます。
+        <article class="rule-row">
+          <div class="rule-num-col">
+            <span class="rule-num mincho">四 / 04</span>
+            <div class="rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="14" width="13" height="3"/><path d="M19 14v3"/><path d="M18 10c0-1.8-2-1.8-2-3.6"/><path d="M4 4l16 16"/></svg>
+            </div>
+          </div>
+          <div>
+            <div class="rule-top">
+              <div class="rule-en">100% Non-Smoking — Strictly no smoking or vaping anywhere inside or on balconies.</div>
+              <span class="rule-jp-tag">館内全面禁煙（電子タバコ含）</span>
+            </div>
+            <div class="sub-langs">
+              <div><span class="lang-pill">KR</span>관내 및 발코니 전면 금연입니다 (전자담배 포함).</div>
+              <div><span class="lang-pill">繁</span>全館及陽台禁止吸菸（包含電子菸與加熱菸）。</div>
+              <div><span class="lang-pill">簡</span>全馆及阳台禁止吸烟（包含电子烟与加热烟）。</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="rule-row">
+          <div class="rule-num-col">
+            <span class="rule-num mincho">五 / 05</span>
+            <div class="rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 11v5M14 11v5"/></svg>
+            </div>
+          </div>
+          <div>
+            <div class="rule-top">
+              <div class="rule-en">Sorting Trash — Please separate Burnable Trash, PET Bottles, and Cans into labeled bins.</div>
+              <span class="rule-jp-tag">ゴミ分別のお願い</span>
+            </div>
+            <div class="sub-langs">
+              <div><span class="lang-pill">KR</span>가연성 쓰레기(타는 쓰레기), 페트병, 캔은 표시된 분리수거함에 넣어 주세요.</div>
+              <div><span class="lang-pill">繁</span>請將可燃垃圾、寶特瓶與鐵鋁罐分類投入標示垃圾桶。</div>
+              <div><span class="lang-pill">簡</span>请将可燃垃圾、塑料瓶与易拉罐分类投入对应垃圾桶。</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="utility-grid" aria-label="Wi-Fiおよびチェックアウト案内">
+        <div class="util-box">
+          <div>
+            <div class="util-title">Free Wi-Fi Connection</div>
+            <div class="util-main">
+              SSID: <code>Guest_WiFi_Sample</code><br />
+              PASS: <code>welcome2026</code> <span style="font-size:10.5px;color:var(--nezumi);">（貴宿のID・自動接続QRを掲載可）</span>
+            </div>
+          </div>
+          <div class="qr-mock" title="Wi-Fi QRコード見本">
+            <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm9-2h3v3h-3v-3zm4 0h3v3h-3v-3zm-4 4h3v3h-3v-3zm4 2h3v1h-3v-1z"/></svg>
+          </div>
+        </div>
+
+        <div class="util-box">
+          <div>
+            <div class="util-title">Key Return &amp; Host Contact</div>
+            <div class="util-main">
+              <strong>Key Return:</strong> Please drop the key in the wooden box at check-out.<br />
+              <span style="font-size:10.5px;color:var(--nezumi);">日本語確認：鍵の返却方法・緊急連絡先・シャワー等の独自ルールに変更可</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="sheet-foot">
+        <span id="shop-footer">〇〇 ゲストハウス — Guest Information (EN / KO / ZH-TW / ZH-CN)</span>
+        <span>Thank you for staying with us. Have a wonderful trip in Japan.</span>
+      </footer>
     </div>
-
-    <footer class="footer">
-      <span id="shop-footer">〇〇 ゲストハウス — Stay Guide (EN / KO / ZH-TW / ZH-CN)</span>
-      <span>Sample Layout by 安心予約サポート</span>
-    </footer>
   </main>
 
-  <section class="operator">
-    <h2>料金プラン・運営者情報（オンライン全国対応）</h2>
-    <div style="margin-bottom:8px;color:#1a1a1a;">
-      <div>・<strong>4言語A4案内シート 個別作成</strong>（SAMPLE透かし解除・貴宿のWi-Fi/時間/独自ルール反映）：<strong>1,980円（税込）</strong></div>
-      <div>・<strong>LINE公式アカウント初期構築＋夜間自動応答セット</strong>（6分割メニュー・多言語案内含む）：<strong>9,800円〜（税込）</strong></div>
+  <section class="buyer-card">
+    <div class="buyer-head">
+      <h2 class="mincho">宿の品格を損なわない、玄関・客室用の4言語A4シートをお作りします</h2>
+      <div class="price-tag">個別オーダー作成：<strong>1,980円</strong>（税込・買い切り）</div>
     </div>
-    <div>担当：黄（ファン） ／ メール：<a href="mailto:hxiuying960@gmail.com">hxiuying960@gmail.com</a></div>
-    <div>特定商取引法に基づく表記・プライバシーポリシー：<a href="./legal.html">こちらをご確認ください</a></div>
-    <div style="margin-top:6px;font-size:12px;">※まずは無料試作をご希望の施設様は、お送りしたメールへ「希望」とご返信ください。</div>
+
+    <div class="buyer-points">
+      <div class="buyer-point">
+        <strong>貴宿のルール・Wi-Fi QRを反映</strong><br />
+        チェックイン時間・鍵の返却・温泉やシャワーの使い方・Wi-Fi接続QRまで1枚に美しく収めます。
+      </div>
+      <div class="buyer-point">
+        <strong>家庭用プリンタ・コンビニ印刷対応</strong><br />
+        白黒コピーでも文字が潰れず、額縁やクリアファイルに入れるだけで空間に馴染む和モダン設計です。
+      </div>
+      <div class="buyer-point">
+        <strong>まずは「無料試作」で実物を確認</strong><br />
+        いきなりのお支払いは不要です。試作PDFをご確認いただき、気に入った場合のみお申し込みください。
+      </div>
+    </div>
+
+    <div class="buyer-cta-row">
+      <div style="font-size:12.5px;color:var(--sumi);">
+        <strong>無料試作のご依頼方法：</strong><br />
+        お送りしたご案内メールへ<strong>「希望」</strong>と一言ご返信いただくか、右のボタンから空メールをお送りください。
+      </div>
+      <a id="bottom-mailto" class="cta-btn-main" href="mailto:hxiuying960@gmail.com">このデザインで無料試作を依頼する →</a>
+    </div>
+
+    <div class="meta-links">
+      <span>安心予約サポート（オンライン全国対応） ／ 担当：黄（ファン） ／ <a href="mailto:hxiuying960@gmail.com">hxiuying960@gmail.com</a></span>
+      <span><a href="./">サービス一覧</a> ｜ <a href="./legal.html">特定商取引法に基づく表記（無償修正保証あり）</a></span>
+    </div>
   </section>
+
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
-      var name = params.get("name");
-      if (name && name.trim()) {
-        var clean = name.trim();
-        document.getElementById("shop-title").textContent = clean;
-        document.getElementById("shop-footer").textContent = clean + " — Stay Guide (EN / KO / ZH-TW / ZH-CN)";
-        document.title = clean + " 宿泊ルール4言語案内シート｜安心予約サポート";
+      var name = (params.get("name") || "").trim();
+      if (params.get("clean") === "1") {
+        document.body.classList.add("clean-mode");
       }
+      var displayName = name || "〇〇 ゲストハウス";
+      if (name) {
+        document.getElementById("shop-title").textContent = name;
+        document.getElementById("shop-footer").textContent = name + " — Guest Information (EN / KO / ZH-TW / ZH-CN)";
+        document.title = name + " 様｜宿泊ルール4言語案内シート見本｜安心予約サポート";
+      }
+      var subj = encodeURIComponent("【無料試作希望】" + displayName + "（4言語宿泊ルールシート）");
+      var body = encodeURIComponent("希望\n\n施設名：" + displayName + "\n（※このまま送信してください。折り返しヒアリング項目をお送りいたします）");
+      var mailHref = "mailto:hxiuying960@gmail.com?subject=" + subj + "&body=" + body;
+      document.getElementById("top-mailto").href = mailHref;
+      document.getElementById("bottom-mailto").href = mailHref;
     })();
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e6e2fde9e3494f819a7044f37e4914b3"}'></script><!-- End Cloudflare Web Analytics -->

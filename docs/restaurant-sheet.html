@@ -3,292 +3,606 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>飲食店向け 4言語ご来店案内シート（A4サンプル）｜安心予約サポート</title>
+  <title>飲食店向け 4言語ご来店案内・お品書きしおり（A4見本）｜安心予約サポート</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --desk: #e9e9ec;
-      --paper: #ffffff;
-      --ink: #1a1a1a;
-      --muted: #6b6b6b;
-      --line: #d4d4d4;
-      --accent: #8b3a2b;
+      --hinoki-desk: #ded8cd;
+      --torinoko: #fdfbf6;
+      --torinoko-sub: #f5f1e7;
+      --sumi: #1e1b18;
+      --sumi-soft: #4a453f;
+      --nezumi: #78726a;
+      --keisen: #d3ccb9;
+      --keisen-dark: #2c2824;
+      --ai: #233b4d;
+      --shu: #96382b;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px 12px 48px;
-      background: var(--desk);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+      padding: 22px 14px 56px;
+      background-color: var(--hinoki-desk);
+      background-image: radial-gradient(rgba(30, 27, 24, 0.045) 1px, transparent 0);
+      background-size: 16px 16px;
+      color: var(--sumi);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mincho {
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", Georgia, serif;
+    }
+
+    .preview-bar {
+      max-width: 800px;
+      margin: 0 auto 18px;
+      background: #1f1c19;
+      color: #f6f3ec;
+      padding: 11px 18px;
+      border-radius: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+    .preview-bar .tag {
+      display: inline-block;
+      border: 1px solid rgba(246,243,236,0.35);
+      padding: 2px 8px;
+      font-size: 11px;
+      margin-right: 8px;
+      letter-spacing: 0.08em;
+    }
+    .preview-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-print {
+      background: transparent;
+      color: #f6f3ec;
+      border: 1px solid rgba(246,243,236,0.5);
+      padding: 6px 13px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-ask {
+      background: var(--shu);
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* A4 Oshinagaki Sheet */
+    .sheet {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--torinoko);
+      padding: 32px 40px 28px;
+      border: 1px solid #c7c0b0;
+      box-shadow: 0 18px 44px rgba(28, 24, 18, 0.13), 0 2px 6px rgba(28, 24, 18, 0.06);
+    }
+    .sheet-inner {
+      border-top: 3px solid var(--keisen-dark);
+      border-bottom: 2px solid var(--keisen-dark);
+      padding: 20px 6px 16px;
+      position: relative;
+    }
+
+    /* Traditional Hanko Seal */
+    .hanko {
+      position: absolute;
+      top: 14px;
+      right: 10px;
+      width: 46px;
+      height: 46px;
+      border: 2px solid var(--shu);
+      border-radius: 50%;
+      color: var(--shu);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.1;
+      transform: rotate(-6deg);
+      opacity: 0.85;
+      background: rgba(253, 251, 246, 0.9);
+    }
+    .hanko small { font-size: 7.5px; letter-spacing: 0.04em; }
+
+    /* Noren Curtain Inspired Masthead */
+    .masthead {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .noren-bars {
+      display: inline-flex;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+    .noren-bars span {
+      display: block;
+      width: 14px;
+      height: 5px;
+      border-top: 1.5px solid var(--ai);
+      border-left: 1px solid var(--ai);
+      border-right: 1px solid var(--ai);
+      background: rgba(35, 59, 77, 0.07);
+    }
+    .kicker {
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      color: var(--ai);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .shop-name {
+      margin: 4px 0 4px;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--sumi);
+    }
+    .welcome-sub {
+      font-size: 11.5px;
+      color: var(--sumi-soft);
+      letter-spacing: 0.04em;
+    }
+
+    /* Quick-Glance Dining System Badges (Instant clarity for foreign diners) */
+    .quick-badges {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--keisen-dark);
+      border-bottom: 1px solid var(--keisen-dark);
+      background: var(--torinoko-sub);
+      margin-bottom: 14px;
+    }
+    .q-badge {
+      padding: 7px 8px;
+      text-align: center;
+      border-right: 1px solid var(--keisen);
+    }
+    .q-badge:last-child { border-right: none; }
+    .q-label {
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      color: var(--nezumi);
+      text-transform: uppercase;
+      display: block;
+    }
+    .q-val {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sumi);
+    }
+
+    /* Dining Rules List */
+    .rule-row {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 14px;
+      padding: 12px 2px;
+      border-bottom: 1px solid var(--keisen);
+      align-items: start;
+    }
+    .rule-num-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .rule-num {
+      font-size: 10.5px;
+      color: var(--ai);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .rule-icon {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--keisen-dark);
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rule-icon svg {
+      width: 17px;
+      height: 17px;
+      stroke: var(--sumi);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .rule-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+    .rule-en {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--sumi);
+      line-height: 1.38;
+    }
+    .rule-jp-tag {
+      font-size: 10.5px;
+      color: var(--nezumi);
+      white-space: nowrap;
+    }
+    .sub-langs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 6px 10px;
+      background: #fff;
+      border: 1px solid #e4decb;
+      font-size: 11.5px;
+      color: var(--sumi-soft);
       line-height: 1.45;
     }
-    .toolbar {
-      max-width: 794px;
-      margin: 0 auto 16px;
-      background: #1a1a1a;
-      color: #fff;
-      padding: 12px 16px;
-      border-radius: 8px;
+    .lang-pill {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ai);
+      border: 1px solid #b5c1ca;
+      padding: 0 4px;
+      margin-right: 5px;
+    }
+
+    /* Chef's Recommendation / House Specialty Box */
+    .specialty-box {
+      margin-top: 14px;
+      border: 1px solid var(--keisen-dark);
+      background: var(--torinoko-sub);
+      padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 13px;
     }
-    .toolbar button {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 8px 14px;
-      font-size: 12px;
+    .spec-kicker {
+      font-size: 10px;
       font-weight: 700;
-      cursor: pointer;
-    }
-    .sheet {
-      position: relative;
-      max-width: 794px;
-      margin: 0 auto;
-      background: var(--paper);
-      border: 1px solid #bdbdbd;
-      padding: 36px 40px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-    }
-    .sample-stamp {
-      position: absolute;
-      top: 22px;
-      right: 28px;
-      border: 1.5px solid var(--accent);
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 11px;
       letter-spacing: 0.16em;
-      padding: 3px 9px;
-      border-radius: 3px;
-    }
-    .header {
-      border-top: 4px solid var(--ink);
-      border-bottom: 1.5px solid var(--ink);
-      padding: 12px 0;
-      margin-bottom: 18px;
-    }
-    .kicker {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.12em;
+      color: var(--shu);
       text-transform: uppercase;
     }
-    h1 { margin: 4px 0 2px; font-size: 22px; line-height: 1.25; }
-    .sub-jp { font-size: 11px; color: var(--muted); }
-    .rule-list { display: flex; flex-direction: column; gap: 10px; }
-    .rule {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 11px 14px;
-      background: #fff;
-    }
-    .icon-box {
-      width: 34px;
-      height: 34px;
-      border: 1.5px solid var(--ink);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .icon-box svg {
-      width: 20px;
-      height: 20px;
-      stroke: var(--ink);
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .rule-body { flex: 1; min-width: 0; }
-    .rule-en { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
-    .langs {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+    .spec-body {
       font-size: 12px;
-      color: #2b2b2b;
-      margin-bottom: 4px;
+      color: var(--sumi);
     }
-    .lang-tag { font-weight: 700; color: var(--accent); margin-right: 3px; }
-    .rule-jp { font-size: 10.5px; color: var(--muted); }
-    .note-box {
-      margin-top: 14px;
-      padding: 9px 12px;
-      border: 1px dashed #999;
-      border-left: 3px solid var(--accent);
+
+    .sheet-foot {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--nezumi);
+      letter-spacing: 0.05em;
+    }
+
+    /* Buyer Conversion Card */
+    .buyer-card {
+      max-width: 800px;
+      margin: 22px auto 0;
+      background: #fff;
+      border: 1px solid #cbc4b4;
+      padding: 22px 26px;
+      box-shadow: 0 6px 20px rgba(28, 24, 18, 0.06);
+    }
+    .buyer-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--keisen);
+    }
+    .buyer-head h2 { margin: 0; font-size: 17px; font-weight: 600; }
+    .price-tag { font-size: 13px; color: var(--sumi-soft); }
+    .price-tag strong { font-size: 20px; color: var(--shu); font-weight: 700; }
+    .buyer-points {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      color: var(--sumi-soft);
+    }
+    .buyer-point {
+      background: var(--torinoko);
+      border-left: 2.5px solid var(--ai);
+      padding: 8px 12px;
+    }
+    .buyer-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--torinoko-sub);
+      padding: 14px 16px;
+      border: 1px solid var(--keisen);
+    }
+    .cta-btn-main {
+      display: inline-block;
+      background: var(--shu);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 20px;
+      letter-spacing: 0.05em;
+    }
+    .meta-links {
+      margin-top: 12px;
       font-size: 11.5px;
-      color: var(--ink);
-    }
-    .footer {
-      margin-top: 16px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
+      color: var(--nezumi);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px;
-      font-size: 10.5px;
-      color: var(--muted);
     }
-    .operator {
-      max-width: 794px;
-      margin: 18px auto 0;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 16px 20px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .operator h2 { margin: 0 0 6px; font-size: 14px; color: var(--ink); }
-    .operator a { color: var(--accent); font-weight: 600; }
-    @media (max-width: 640px) {
-      .sheet { padding: 20px 16px; }
-      .langs { grid-template-columns: 1fr; gap: 4px; }
-      .sample-stamp { position: static; display: inline-block; margin-bottom: 8px; }
+    .meta-links a { color: var(--sumi); }
+
+    body.clean-mode .preview-bar,
+    body.clean-mode .hanko,
+    body.clean-mode .buyer-card { display: none !important; }
+
+    @media (max-width: 680px) {
+      .sheet { padding: 16px; }
+      .quick-badges { grid-template-columns: repeat(2, 1fr); }
+      .q-badge:nth-child(2) { border-right: none; }
+      .q-badge:nth-child(1), .q-badge:nth-child(2) { border-bottom: 1px solid var(--keisen); }
+      .rule-row { grid-template-columns: 1fr; gap: 6px; }
+      .rule-num-col { flex-direction: row; }
+      .sub-langs { grid-template-columns: 1fr; gap: 6px; }
     }
     @media print {
-      @page { size: A4 portrait; margin: 10mm; }
-      body { background: #fff; padding: 0; }
-      .toolbar, .operator { display: none !important; }
-      .sheet { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+      @page { size: A4 portrait; margin: 9mm; }
+      body { background: #fff; background-image: none; padding: 0; }
+      .preview-bar, .buyer-card { display: none !important; }
+      .sheet { border: none; box-shadow: none; padding: 0; max-width: 100%; background: #fff; }
     }
   </style>
 </head>
 <body>
-  <div class="toolbar">
-    <span><strong>完成イメージ（A4・モノクロ印刷対応）</strong>｜お通し・注文ルール・決済方法など貴店の実情に合わせて調整します</span>
-    <button type="button" onclick="window.print()">A4印刷 / PDF保存を試す</button>
+  <div class="preview-bar">
+    <div>
+      <span class="tag">A4 TABLE MENU GUIDE</span>
+      <span>カウンターや卓上に置いても雰囲気を壊さない「お品書き風」4言語シート（モノクロ印刷対応）</span>
+    </div>
+    <div class="preview-actions">
+      <button type="button" class="btn-print" onclick="window.print()">印刷プレビューを見る</button>
+      <a id="top-mailto" class="btn-ask" href="mailto:hxiuying960@gmail.com">無料試作を依頼する</a>
+    </div>
   </div>
 
   <main class="sheet">
-    <div class="sample-stamp">SAMPLE</div>
-    <header class="header">
-      <div class="kicker">Welcome — Dining &amp; Ordering Guide</div>
-      <h1 id="shop-title">〇〇 飲食店（店舗名サンプル）</h1>
-      <div class="sub-jp">ご来店ありがとうございます。海外からのお客様にもスムーズにお楽しみいただくための4言語ご案内シートです。（記載内容はサンプルです）</div>
-    </header>
+    <div class="sheet-inner">
+      <div class="hanko mincho" aria-label="見本">
+        <span>見本</span>
+        <small>SAMPLE</small>
+      </div>
 
-    <section class="rule-list">
-      <article class="rule">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M8 2v10a4 4 0 0 0 8 0V2"/><path d="M12 16v6"/><path d="M8 22h8"/></svg>
+      <header class="masthead">
+        <div class="noren-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
         </div>
-        <div class="rule-body">
-          <div class="rule-en">1. One drink order per guest is required. Table charge (Otoshi appetizer): ¥500 / person.</div>
-          <div class="langs">
-            <div><span class="lang-tag">[한국어]</span>1인 1음료 주문 부탁드립니다. 기본 안주(오토시) 자릿세 500엔이 부과됩니다.</div>
-            <div><span class="lang-tag">[繁體]</span>每位低消一杯飲品。另酌收開胃小菜（お通し）座位費 500 日圓／人。</div>
-            <div><span class="lang-tag">[简体]</span>每位需点一杯饮品。另收开胃小菜（お通し）餐位费 500 日元／人。</div>
+        <div class="kicker">Welcome — Dining &amp; Ordering Etiquette</div>
+        <h1 id="shop-title" class="shop-name mincho">〇〇 料理店</h1>
+        <div class="welcome-sub mincho">本日はご来店いただき誠にありがとうございます。お食事を心地よくお楽しみいただくためのご案内です。</div>
+      </header>
+
+      <div class="quick-badges" aria-label="店舗システム早見表">
+        <div class="q-badge">
+          <span class="q-label">Seating Appetizer</span>
+          <span class="q-val mincho">お通し ¥500 / person</span>
+        </div>
+        <div class="q-badge">
+          <span class="q-label">Minimum Order</span>
+          <span class="q-val mincho">1 Drink / Guest</span>
+        </div>
+        <div class="q-badge">
+          <span class="q-label">Payment</span>
+          <span class="q-val mincho">Cash &amp; Credit Card</span>
+        </div>
+        <div class="q-badge">
+          <span class="q-label">Smoking Policy</span>
+          <span class="q-val mincho">100% Non-Smoking</span>
+        </div>
+      </div>
+
+      <section>
+        <article class="rule-row">
+          <div class="rule-num-col">
+            <span class="rule-num mincho">一</span>
+            <div class="rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 19h6"/><path d="M7 7c0-1.5 1.5-2 1.5-3.5M12 7c0-1.5 1.5-2 1.5-3.5"/></svg>
+            </div>
           </div>
-          <div class="rule-jp">日本語確認：ワンドリンク制・お通し／席料のご説明（不要な場合は削除可）</div>
-        </div>
-      </article>
-
-      <article class="rule">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
-        </div>
-        <div class="rule-body">
-          <div class="rule-en">2. Please inform our staff of any food allergies or dietary restrictions before ordering.</div>
-          <div class="langs">
-            <div><span class="lang-tag">[한국어]</span>식품 알레르기나 못 드시는 재료가 있으시면 주문 전에 직원에게 말씀해 주세요.</div>
-            <div><span class="lang-tag">[繁體]</span>如有食物過敏或飲食禁忌，請於點餐前告知店員。</div>
-            <div><span class="lang-tag">[简体]</span>如有食物过敏或饮食禁忌，请在点餐前告知店员。</div>
+          <div>
+            <div class="rule-top">
+              <div class="rule-en">Otoshi (Chef's Welcome Appetizer ¥500) &amp; One Drink Order per Guest</div>
+              <span class="rule-jp-tag">お通し（席料）・ワンドリンク制</span>
+            </div>
+            <div class="sub-langs">
+              <div><span class="lang-pill">KR</span>1인 1음료 주문 부탁드립니다. 일본 식문화인 기본 전채(오토시 500엔/인)가 제공됩니다.</div>
+              <div><span class="lang-pill">繁</span>每位煩請點一杯飲品。店內提供日本傳統迎賓小菜（お通し 500 日圓／人）。</div>
+              <div><span class="lang-pill">簡</span>每位烦请点一杯饮品。店内提供日本传统迎宾小菜（お通し 500 日元／人）。</div>
+            </div>
           </div>
-          <div class="rule-jp">日本語確認：アレルギー・苦手食材の事前確認（対応不可食材の明記も可能）</div>
-        </div>
-      </article>
+        </article>
 
-      <article class="rule">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-        </div>
-        <div class="rule-body">
-          <div class="rule-en">3. Payment: Cash &amp; Credit Cards accepted. All prices include tax. No tipping needed in Japan.</div>
-          <div class="langs">
-            <div><span class="lang-tag">[한국어]</span>결제: 현금 및 신용카드 가능. 표시 가격은 세금 포함이며 팁은 필요하지 않습니다.</div>
-            <div><span class="lang-tag">[繁體]</span>付款方式：接受現金與信用卡。標價均已含稅，無需另付小費。</div>
-            <div><span class="lang-tag">[简体]</span>付款方式：支持现金及信用卡。标价均已含税，无需支付小费。</div>
+        <article class="rule-row">
+          <div class="rule-num-col">
+            <span class="rule-num mincho">二</span>
+            <div class="rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5M12 16h.01"/></svg>
+            </div>
           </div>
-          <div class="rule-jp">日本語確認：決済方法（現金のみ等への変更可）・税込表示</div>
-        </div>
-      </article>
-
-      <article class="rule">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        </div>
-        <div class="rule-body">
-          <div class="rule-en">4. Photos of your food are welcome! Please refrain from photographing other guests or staff.</div>
-          <div class="langs">
-            <div><span class="lang-tag">[한국어]</span>음식 사진 촬영은 환영합니다. 다른 손님이나 직원이 찍히지 않도록 배려해 주세요.</div>
-            <div><span class="lang-tag">[繁體]</span>歡迎拍攝餐點照片，請避免拍攝到其他顧客或店內工作人員。</div>
-            <div><span class="lang-tag">[简体]</span>欢迎拍摄餐品照片，请勿拍摄其他顾客或店内工作人员。</div>
+          <div>
+            <div class="rule-top">
+              <div class="rule-en">Food Allergies &amp; Dietary Requests — Please inform our staff before ordering.</div>
+              <span class="rule-jp-tag">アレルギー・苦手食材の事前申告</span>
+            </div>
+            <div class="sub-langs">
+              <div><span class="lang-pill">KR</span>식품 알레르기나 못 드시는 재료(출汁 등)가 있으시면 주문 전에 직원에게 말씀해 주세요.</div>
+              <div><span class="lang-pill">繁</span>如有食物過敏或飲食禁忌，請務必於點餐前告知店員（部分高湯含魚介成分）。</div>
+              <div><span class="lang-pill">簡</span>如有食物过敏或饮食禁忌，请务必在点餐前告知店员（部分高汤含鱼介成分）。</div>
+            </div>
           </div>
-          <div class="rule-jp">日本語確認：撮影マナー・店内配慮のお願い</div>
-        </div>
-      </article>
+        </article>
 
-      <article class="rule">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M2 15h14v3H2z"/><path d="M19 15v3"/><path d="M18 10c0-2-2-2-2-4"/><path d="M3 3l18 18"/></svg>
-        </div>
-        <div class="rule-body">
-          <div class="rule-en">5. Non-smoking inside the restaurant. Outside food and drinks are not permitted.</div>
-          <div class="langs">
-            <div><span class="lang-tag">[한국어]</span>매장 내 전면 금연입니다. 외부 음식 및 음료 반입은 삼가 주세요.</div>
-            <div><span class="lang-tag">[繁體]</span>店內全面禁菸，請勿攜帶外食及飲料入內。</div>
-            <div><span class="lang-tag">[简体]</span>店内全面禁烟，谢绝自带外食及酒水饮品。</div>
+        <article class="rule-row">
+          <div class="rule-num-col">
+            <span class="rule-num mincho">三</span>
+            <div class="rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 10h18"/></svg>
+            </div>
           </div>
-          <div class="rule-jp">日本語確認：店内禁煙・持ち込み不可（滞在時間制・ベビーカー対応等にも差替可）</div>
-        </div>
-      </article>
-    </section>
+          <div>
+            <div class="rule-top">
+              <div class="rule-en">Payment at Counter — All prices include tax. No tipping is necessary in Japan.</div>
+              <span class="rule-jp-tag">お会計方法（現金のみ等へ変更可）</span>
+            </div>
+            <div class="sub-langs">
+              <div><span class="lang-pill">KR</span>표시 가격은 모두 세금 포함이며 팁은 필요하지 않습니다. (현금 및 카드 결제 가능)</div>
+              <div><span class="lang-pill">繁</span>標價均已含稅，日本無需另付小費。支援現金與信用卡結帳。</div>
+              <div><span class="lang-pill">簡</span>标价均已含税，日本无需另付小费。支持现金及信用卡结账。</div>
+            </div>
+          </div>
+        </article>
 
-    <div class="note-box">
-      <strong>カスタム欄（サンプル）：</strong> 「ラストオーダー時間」「混雑時の2時間制」「おすすめ人気メニュー3選の4言語紹介」などもA4・1枚にまとめて印刷用PDFとして納品できます。
+        <article class="rule-row">
+          <div class="rule-num-col">
+            <span class="rule-num mincho">四</span>
+            <div class="rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M21 18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3l1.8-2.5h4.4L16 7h3a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            </div>
+          </div>
+          <div>
+            <div class="rule-top">
+              <div class="rule-en">Photography Etiquette — Dish photos are welcome; please avoid filming other guests or staff.</div>
+              <span class="rule-jp-tag">撮影マナーのお願い</span>
+            </div>
+            <div class="sub-langs">
+              <div><span class="lang-pill">KR</span>요리 사진 촬영은 환영합니다. 다른 손님이나 직원이 찍히지 않도록 배려해 주세요.</div>
+              <div><span class="lang-pill">繁</span>歡迎拍攝料理照片；請避免拍攝到其他顧客或店內工作人員。</div>
+              <div><span class="lang-pill">簡</span>欢迎拍摄料理照片；请避免拍摄到其他顾客或店内工作人员。</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="rule-row" style="border-bottom:none;">
+          <div class="rule-num-col">
+            <span class="rule-num mincho">五</span>
+            <div class="rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+            </div>
+          </div>
+          <div>
+            <div class="rule-top">
+              <div class="rule-en">Peak Hours &amp; Outside Food — Kindly note a 2-hour seating limit when full. No outside food/drinks.</div>
+              <span class="rule-jp-tag">混雑時の時間制・持ち込み不可</span>
+            </div>
+            <div class="sub-langs">
+              <div><span class="lang-pill">KR</span>만석 시 이용 시간이 2시간으로 제한될 수 있습니다. 외부 음식물 반입은 삼가 주세요.</div>
+              <div><span class="lang-pill">繁</span>客滿時用餐時間以 2 小時為限。店內全面禁菸，謝絕攜帶外食及飲品。</div>
+              <div><span class="lang-pill">簡</span>客满时用餐时间以 2 小时为限。店内全面禁烟，谢绝自带外食及酒水。</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="specialty-box">
+        <div>
+          <div class="spec-kicker">Chef's Signature Dishes — 当店の看板料理欄（カスタム掲載例）</div>
+          <div class="spec-body mincho">
+            下段には<strong>「当店のおすすめ名物 3選（例：炭火焼き鳥・自家製手打ちうどん・季節の地酒）」</strong>を4言語で併記することも可能です。指差し注文が増え、客単価アップにも繋がります。
+          </div>
+        </div>
+      </div>
+
+      <footer class="sheet-foot">
+        <span id="shop-footer">〇〇 料理店 — Hospitality &amp; Dining Guide (EN / KO / ZH-TW / ZH-CN)</span>
+        <span>We hope you enjoy our seasonal dishes.</span>
+      </footer>
     </div>
-
-    <footer class="footer">
-      <span id="shop-footer">〇〇 飲食店 — Dining Guide (EN / KO / ZH-TW / ZH-CN)</span>
-      <span>Sample Layout by 安心予約サポート</span>
-    </footer>
   </main>
 
-  <section class="operator">
-    <h2>料金プラン・運営者情報（オンライン全国対応）</h2>
-    <div style="margin-bottom:8px;color:#1a1a1a;">
-      <div>・<strong>4言語A4ご来店案内シート 個別作成</strong>（SAMPLE透かし解除・貴店の決済/席料/独自ルール反映）：<strong>1,980円（税込）</strong></div>
-      <div>・<strong>LINE公式アカウント初期構築＋多言語事前予約案内セット</strong>（リッチメニュー・夜間自動応答含む）：<strong>9,800円〜（税込）</strong></div>
+  <section class="buyer-card">
+    <div class="buyer-head">
+      <h2 class="mincho">お品書きの横に添えられる、上品な4言語A4ご案内しおりをお作りします</h2>
+      <div class="price-tag">個別オーダー作成：<strong>1,980円</strong>（税込・買い切り）</div>
     </div>
-    <div>担当：黄（ファン） ／ メール：<a href="mailto:hxiuying960@gmail.com">hxiuying960@gmail.com</a></div>
-    <div>特定商取引法に基づく表記・プライバシーポリシー：<a href="./legal.html">こちらをご確認ください</a></div>
-    <div style="margin-top:6px;font-size:12px;">※貴店仕様の無料試作をご希望の場合は、お送りしたメールへ「希望」の一言だけご返信ください。</div>
+
+    <div class="buyer-points">
+      <div class="buyer-point">
+        <strong>「お通し・現金のみ」の会計トラブルをゼロに</strong><br />
+        営業中の忙しい時間に身振り手振りで英語説明する負担を減らし、海外客にも日本の食文化として好意的に伝わります。
+      </div>
+      <div class="buyer-point">
+        <strong>貴店の名物メニュー3品も一緒に掲載可能</strong><br />
+        席料が無いお店は「人気メニュー紹介」「食べ方ガイド（うなぎ・そば・焼肉の焼き方等）」に差し替えて作成します。
+      </div>
+      <div class="buyer-point">
+        <strong>まずは「無料試作」で実物をご確認</strong><br />
+        試作PDFをご確認いただき、そのまま使えると感じた場合のみお申し込みいただければ結構です。
+      </div>
+    </div>
+
+    <div class="buyer-cta-row">
+      <div style="font-size:12.5px;color:var(--sumi);">
+        <strong>無料試作のご依頼方法：</strong><br />
+        お送りしたご案内メールへ<strong>「希望」</strong>と一言ご返信いただくか、右のボタンから空メールをお送りください。
+      </div>
+      <a id="bottom-mailto" class="cta-btn-main" href="mailto:hxiuying960@gmail.com">貴店仕様の無料試作を依頼する →</a>
+    </div>
+
+    <div class="meta-links">
+      <span>安心予約サポート（オンライン全国対応） ／ 担当：黄（ファン） ／ <a href="mailto:hxiuying960@gmail.com">hxiuying960@gmail.com</a></span>
+      <span><a href="./">サービス一覧</a> ｜ <a href="./legal.html">特定商取引法に基づく表記（無償修正保証あり）</a></span>
+    </div>
   </section>
 
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
       var name = (params.get("name") || "").trim();
+      if (params.get("clean") === "1") {
+        document.body.classList.add("clean-mode");
+      }
+      var displayName = name || "〇〇 料理店";
       if (name) {
         document.getElementById("shop-title").textContent = name;
-        document.getElementById("shop-footer").textContent = name + " — Dining Guide (EN / KO / ZH-TW / ZH-CN)";
-        document.title = name + " 様｜4言語ご来店案内シート｜安心予約サポート";
+        document.getElementById("shop-footer").textContent = name + " — Hospitality & Dining Guide (EN / KO / ZH-TW / ZH-CN)";
+        document.title = name + " 様｜4言語ご来店案内シート見本｜安心予約サポート";
       }
+      var subj = encodeURIComponent("【無料試作希望】" + displayName + "（飲食店向け4言語A4シート）");
+      var body = encodeURIComponent("希望\n\n店舗名：" + displayName + "\n（※このまま送信してください。折り返しヒアリング項目をお送りいたします）");
+      var mailHref = "mailto:hxiuying960@gmail.com?subject=" + subj + "&body=" + body;
+      document.getElementById("top-mailto").href = mailHref;
+      document.getElementById("bottom-mailto").href = mailHref;
     })();
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e6e2fde9e3494f819a7044f37e4914b3"}'></script><!-- End Cloudflare Web Analytics -->
