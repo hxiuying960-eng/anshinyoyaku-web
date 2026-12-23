@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>民泊 定期報告（4項目）ブラウザ検算ツール｜安心予約サポート</title>
+  <meta name="description" content="住宅宿泊事業法（民泊新法）の定期報告4項目をブラウザ内だけで検算できる無料お試しツール。月またぎ連泊や複数国籍の集計ミスを防ぎます。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --paper: #fdfcf9;
+      --ink: #1e1c19;
+      --soft: #4e4943;
+      --muted: #7a736a;
+      --line: #dad3c5;
+      --accent: #8f3529;
+      --accent-soft: #f7ecea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 14px 56px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      line-height: 1.6;
+    }
+    .mincho { font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    .crumb { font-size: 12.5px; margin-bottom: 12px; color: var(--muted); }
+    .crumb a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 1px 8px;
+      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; line-height: 1.35; }
+    .hero p { margin: 0; font-size: 13.5px; color: var(--soft); }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    .row-form {
+      display: grid;
+      grid-template-columns: 1.1fr 1.1fr 0.7fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+    label { display: block; font-size: 11.5px; color: var(--soft); margin-bottom: 4px; font-weight: 600; }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #c9c1b2;
+      background: #fff;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    button {
+      padding: 9px 14px;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { background: #ece7dc; color: var(--ink); border: 1px solid #cfc8b8; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
+    th { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .del-btn { background: transparent; color: var(--accent); font-size: 12px; padding: 2px 6px; border: 1px solid var(--line); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top: 2.5px solid var(--accent);
+      padding: 12px;
+    }
+    .kpi small { display: block; font-size: 11px; color: var(--muted); }
+    .kpi strong { font-size: 22px; color: var(--ink); }
+
+    .cta-box {
+      background: var(--accent-soft);
+      border: 1px solid #dfc1bc;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    @media (max-width: 720px) {
+      .row-form { grid-template-columns: 1fr 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="crumb"><a href="./">← 安心予約サポート トップへ</a> ／ <a href="https://note.com/anshinyoyaku/n/n9ac609ab61fc" target="_blank" rel="noopener">note解説記事を読む</a></div>
+
+    <header class="hero">
+      <span class="badge">ブラウザ内完結・外部送信なし（無料お試し版：最大5件）</span>
+      <h1 class="mincho">民泊 定期報告（4項目）自動検算ミニツール</h1>
+      <p>宿泊者名簿や予約データを外部サーバーへ送らず、お使いの端末内だけで「宿泊日数」「宿泊者数」「延べ宿泊者数」「国籍別内訳」を検算します（2027年2月15日締切の12〜1月分にも対応）。</p>
+    </header>
+
+    <section class="card">
+      <div class="toolbar">
+        <div>
+          <label for="period-select">集計対象期間（2か月単位）</label>
+          <select id="period-select" style="width:auto;min-width:240px;">
+            <option value="2026-12-01|2027-01-31">2026年12月〜2027年1月（2月15日締切）</option>
+            <option value="2026-10-01|2026-11-30">2026年10月〜2026年11月</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-ghost" id="btn-sample">見本データ（月またぎ含む）を入れる</button>
+          <button type="button" class="btn-ghost" id="btn-clear">クリア</button>
+        </div>
+      </div>
+
+      <div class="row-form">
+        <div>
+          <label for="in-ci">チェックイン日</label>
+          <input type="date" id="in-ci" value="2026-12-30" />
+        </div>
+        <div>
+          <label for="in-co">チェックアウト日</label>
+          <input type="date" id="in-co" value="2027-01-02" />
+        </div>
+        <div>
+          <label for="in-guests">人数（名）</label>
+          <input type="number" id="in-guests" min="1" max="30" value="2" />
+        </div>
+        <div>
+          <label for="in-nat">国籍</label>
+          <select id="in-nat">
+            <option value="日本">日本</option>
+            <option value="アメリカ">アメリカ</option>
+            <option value="韓国">韓国</option>
+            <option value="台湾">台湾</option>
+            <option value="中国">中国</option>
+            <option value="その他">その他</option>
+          </select>
+        </div>
+        <button type="button" class="btn-primary" id="btn-add">追加する</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>チェックイン</th>
+            <th>チェックアウト</th>
+            <th>対象期間内の泊数</th>
+            <th>人数</th>
+            <th>国籍</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="booking-tbody">
+          <tr><td colspan="6" style="color:var(--muted);text-align:center;">予約を追加するか「見本データを入れる」を押してください。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2 class="mincho">検算結果（対象期間内の集計）</h2>
+      <div class="kpi-grid">
+        <div class="kpi"><small>① 人を宿泊させた日数</small><strong id="k-days">0 日</strong></div>
+        <div class="kpi"><small>② 宿泊者数（実人数）</small><strong id="k-guests">0 名</strong></div>
+        <div class="kpi"><small>③ 延べ宿泊者数</small><strong id="k-nights">0 人泊</strong></div>
+        <div class="kpi"><small>④ 国籍区分数</small><strong id="k-nats">0 区分</strong></div>
+      </div>
+      <div id="nat-breakdown" style="font-size:13px;color:var(--soft);"></div>
+    </section>
+
+    <div class="cta-box">
+      <div>
+        <strong>Airbnb / Booking.com のCSVをそのまま読み込める買い切り完全版（1,980円税込）</strong><br />
+        件数無制限・複数物件合算・提出用検算シート出力に対応。ご相談・無料試作はフォームからどうぞ。
+      </div>
+      <a class="cta-btn" href="https://forms.gle/FMEGciimriWsQ2c8A" target="_blank" rel="noopener">完全版・個別相談フォームへ →</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var bookings = [];
+      var maxTrial = 5;
+
+      function parseDate(str) {
+        var p = str.split("-").map(Number);
+        return new Date(p[0], p[1] - 1, p[2]);
+      }
+
+      function calcOverlapNights(ciStr, coStr, startStr, endStr) {
+        var ci = parseDate(ciStr);
+        var co = parseDate(coStr);
+        var pStart = parseDate(startStr);
+        var pEndExcl = new Date(parseDate(endStr).getTime() + 86400000);
+        var s = ci > pStart ? ci : pStart;
+        var e = co < pEndExcl ? co : pEndExcl;
+        var diff = Math.round((e - s) / 86400000);
+        return diff > 0 ? diff : 0;
+      }
+
+      function render() {
+        var period = document.getElementById("period-select").value.split("|");
+        var pStart = period[0], pEnd = period[1];
+        var tbody = document.getElementById("booking-tbody");
+
+        if (bookings.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);text-align:center;">予約を追加するか「見本データを入れる」を押してください。</td></tr>';
+        } else {
+          tbody.innerHTML = "";
+          bookings.forEach(function (b, idx) {
+            var n = calcOverlapNights(b.ci, b.co, pStart, pEnd);
+            var tr = document.createElement("tr");
+            tr.innerHTML = "<td>" + b.ci + "</td><td>" + b.co + "</td><td><strong>" + n + " 泊</strong></td><td>" + b.guests + " 名</td><td>" + b.nat + '</td><td><button type="button" class="del-btn" data-idx="' + idx + '">削除</button></td>';
+            tbody.appendChild(tr);
+          });
+        }
+
+        var occupiedDates = new Set();
+        var totalGuests = 0;
+        var totalPersonNights = 0;
+        var natMap = {};
+
+        bookings.forEach(function (b) {
+          var n = calcOverlapNights(b.ci, b.co, pStart, pEnd);
+          if (n > 0) {
+            totalGuests += b.guests;
+            totalPersonNights += b.guests * n;
+            natMap[b.nat] = (natMap[b.nat] || 0) + b.guests;
+
+            var ci = parseDate(b.ci);
+            var co = parseDate(b.co);
+            var pS = parseDate(pStart);
+            var pE = new Date(parseDate(pEnd).getTime() + 86400000);
+            var cur = new Date(ci > pS ? ci : pS);
+            var end = co < pE ? co : pE;
+            while (cur < end) {
+              occupiedDates.add(cur.toISOString().slice(0, 10));
+              cur.setDate(cur.getDate() + 1);
+            }
+          }
+        });
+
+        document.getElementById("k-days").textContent = occupiedDates.size + " 日";
+        document.getElementById("k-guests").textContent = totalGuests + " 名";
+        document.getElementById("k-nights").textContent = totalPersonNights + " 人泊";
+        var nats = Object.keys(natMap);
+        document.getElementById("k-nats").textContent = nats.length + " 区分";
+        document.getElementById("nat-breakdown").textContent = nats.length
+          ? "国籍別内訳： " + nats.map(function (k) { return k + " " + natMap[k] + "名"; }).join(" ／ ")
+          : "";
+      }
+
+      document.getElementById("btn-add").addEventListener("click", function () {
+        if (bookings.length >= maxTrial) {
+          alert("無料お試し版は最大5件までです。完全版は下部フォームよりご相談ください。");
+          return;
+        }
+        var ci = document.getElementById("in-ci").value;
+        var co = document.getElementById("in-co").value;
+        var guests = parseInt(document.getElementById("in-guests").value, 10) || 1;
+        var nat = document.getElementById("in-nat").value;
+        if (!ci || !co || ci >= co) {
+          alert("チェックアウト日はチェックイン日より後の日付を指定してください。");
+          return;
+        }
+        bookings.push({ ci: ci, co: co, guests: guests, nat: nat });
+        render();
+      });
+
+      document.getElementById("booking-tbody").addEventListener("click", function (e) {
+        if (e.target.classList.contains("del-btn")) {
+          var idx = parseInt(e.target.getAttribute("data-idx"), 10);
+          bookings.splice(idx, 1);
+          render();
+        }
+      });
+
+      document.getElementById("btn-sample").addEventListener("click", function () {
+        bookings = [
+          { ci: "2026-12-29", co: "2027-01-02", guests: 3, nat: "台湾" },
+          { ci: "2027-01-05", co: "2027-01-08", guests: 2, nat: "アメリカ" },
+          { ci: "2027-01-12", co: "2027-01-14", guests: 2, nat: "日本" }
+        ];
+        render();
+      });
+
+      document.getElementById("btn-clear").addEventListener("click", function () {
+        bookings = [];
+        render();
+      });
+
+      document.getElementById("period-select").addEventListener("change", render);
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e6e2fde9e3494f819a7044f37e4914b3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

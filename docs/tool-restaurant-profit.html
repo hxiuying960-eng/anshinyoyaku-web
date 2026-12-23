@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>個人飲食店 原価率・デリバリー手取り試算＆値上げ文面ツール｜安心予約サポート</title>
+  <meta name="description" content="個人飲食店向けに、メニュー原価率・デリバリー手数料差し引き後の手取り粗利・適正販売価格をブラウザ内だけで試算できる無料ツール。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --paper: #fdfcf8;
+      --ink: #1e1b18;
+      --soft: #4c4640;
+      --muted: #787169;
+      --line: #d6cebe;
+      --accent: #96382b;
+      --accent-soft: #f8ecea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 14px 56px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      line-height: 1.6;
+    }
+    .mincho { font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    .crumb { font-size: 12.5px; margin-bottom: 12px; color: var(--muted); }
+    .crumb a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 1px 8px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; line-height: 1.35; }
+    .hero p { margin: 0; font-size: 13.5px; color: var(--soft); }
+
+    .card { background: var(--paper); border: 1px solid var(--line); padding: 20px 22px; margin-bottom: 18px; }
+    .card h2 { margin: 0 0 12px; font-size: 16px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+    .input-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    label { display: block; font-size: 11.5px; font-weight: 600; color: var(--soft); margin-bottom: 4px; }
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #c9c1b2;
+      background: #fff;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+    .kpi { background: #fff; border: 1px solid var(--line); border-top: 2.5px solid var(--accent); padding: 12px; }
+    .kpi small { display: block; font-size: 11px; color: var(--muted); }
+    .kpi strong { font-size: 21px; color: var(--ink); }
+
+    textarea {
+      width: 100%;
+      min-height: 170px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 13px;
+      line-height: 1.65;
+      font-family: inherit;
+    }
+    .cta-box {
+      background: var(--accent-soft);
+      border: 1px solid #dfc1bc;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    @media (max-width: 720px) {
+      .input-grid, .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="crumb"><a href="./">← 安心予約サポート トップへ</a> ／ <a href="https://note.com/anshinyoyaku/n/n778651493ea1" target="_blank" rel="noopener">note解説記事を読む</a></div>
+
+    <header class="hero">
+      <span class="badge">ブラウザ内完結・外部送信なし（無料ツール）</span>
+      <h1 class="mincho">個人飲食店 原価率・デリバリー手取り試算ツール</h1>
+      <p>「デリバリーで売れるほど利益が減る」を防ぐため、原価・包材費・プラットフォーム手数料を引いた実際の手取り粗利と、店内と同等の利益を残すための目安価格を瞬時に試算します。</p>
+    </header>
+
+    <section class="card">
+      <h2 class="mincho">1. 数値を入れるだけで手取り粗利を試算</h2>
+      <div class="input-grid">
+        <div>
+          <label for="p-price">店内販売価格（税込・円）</label>
+          <input type="number" id="p-price" value="1200" min="0" />
+        </div>
+        <div>
+          <label for="p-cost">食材原価（円）</label>
+          <input type="number" id="p-cost" value="380" min="0" />
+        </div>
+        <div>
+          <label for="p-fee">デリバリー手数料（%）</label>
+          <input type="number" id="p-fee" value="35" min="0" max="80" />
+        </div>
+        <div>
+          <label for="p-pack">容器・包材費（円）</label>
+          <input type="number" id="p-pack" value="60" min="0" />
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><small>店内 原価率</small><strong id="r-cost-rate">31.7%</strong></div>
+        <div class="kpi"><small>店内 粗利</small><strong id="r-dine-profit">820 円</strong></div>
+        <div class="kpi"><small>デリバリー 手取り粗利</small><strong id="r-deliv-profit" style="color:var(--accent);">340 円</strong></div>
+        <div class="kpi"><small>店内と同粗利の目安価格</small><strong id="r-target-price">1,939 円</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="mincho">2. 角の立たない価格改定（値上げ）掲示文テンプレート</h2>
+      <textarea id="notice-text">【価格改定のお知らせ】
+
+平素は当店をご利用いただき、誠にありがとうございます。
+原材料費および包材費等の高騰に伴い、品質と味を維持するため、誠に心苦しいながら一部メニューの価格を改定させていただくこととなりました。
+
+今後も変わらぬ美味しさをお届けできるよう努めてまいりますので、何卒ご理解賜りますようお願い申し上げます。</textarea>
+    </section>
+
+    <div class="cta-box">
+      <div>
+        <strong>外国人のお客様向けの「4言語A4ご来店案内しおり」（1,980円税込）も制作中</strong><br />
+        お通し・ワンドリンク制・現金のみ・アレルギー確認を1枚でスマートに伝えられます。
+      </div>
+      <a class="cta-btn" href="./restaurant-sheet.html">4言語A4見本を見る →</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function calc() {
+        var price = parseFloat(document.getElementById("p-price").value) || 0;
+        var cost = parseFloat(document.getElementById("p-cost").value) || 0;
+        var feePct = parseFloat(document.getElementById("p-fee").value) || 0;
+        var pack = parseFloat(document.getElementById("p-pack").value) || 0;
+
+        var costRate = price > 0 ? ((cost / price) * 100).toFixed(1) : "0.0";
+        var dineProfit = Math.round(price - cost);
+        var delivProfit = Math.round(price * (1 - feePct / 100) - cost - pack);
+        var targetPrice = feePct < 99 ? Math.ceil((dineProfit + cost + pack) / (1 - feePct / 100)) : 0;
+
+        document.getElementById("r-cost-rate").textContent = costRate + "%";
+        document.getElementById("r-dine-profit").textContent = dineProfit.toLocaleString() + " 円";
+        document.getElementById("r-deliv-profit").textContent = delivProfit.toLocaleString() + " 円";
+        document.getElementById("r-target-price").textContent = targetPrice.toLocaleString() + " 円";
+      }
+      ["p-price", "p-cost", "p-fee", "p-pack"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", calc);
+      });
+      calc();
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e6e2fde9e3494f819a7044f37e4914b3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

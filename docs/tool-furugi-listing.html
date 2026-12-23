@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>古着出品 統一フォーマット生成ツール（確認済み事実のみ）｜安心予約サポート</title>
+  <meta name="description" content="メルカリ・BASE等の古着出品向けに、採寸と確認済み事実だけで整える誠実な出品文をブラウザ内だけで作成できる無料ツール。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f3ef;
+      --paper: #fcfbf8;
+      --ink: #1e2022;
+      --soft: #4c5056;
+      --muted: #787d85;
+      --line: #d6d3cb;
+      --accent: #27445c;
+      --accent-soft: #eef3f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 14px 56px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      line-height: 1.6;
+    }
+    .mincho { font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    .crumb { font-size: 12.5px; margin-bottom: 12px; color: var(--muted); }
+    .crumb a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 1px 8px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; line-height: 1.35; }
+    .hero p { margin: 0; font-size: 13.5px; color: var(--soft); }
+
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card { background: var(--paper); border: 1px solid var(--line); padding: 20px; }
+    .card h2 { margin: 0 0 12px; font-size: 15.5px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+    .field { margin-bottom: 11px; }
+    label { display: block; font-size: 11.5px; font-weight: 600; color: var(--soft); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #c6c2b8;
+      background: #fff;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .meas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    button { padding: 9px 14px; border: none; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { background: #eae7df; color: var(--ink); border: 1px solid #ccc8be; }
+    .out-area {
+      width: 100%;
+      min-height: 360px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 12px;
+      resize: vertical;
+    }
+    .cta-box {
+      margin-top: 18px;
+      background: var(--accent-soft);
+      border: 1px solid #c5d4e0;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      .meas-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="crumb"><a href="./">← 安心予約サポート トップへ</a> ／ <a href="https://note.com/anshinyoyaku/n/nbde203af8ca8" target="_blank" rel="noopener">note解説記事を読む</a></div>
+
+    <header class="hero">
+      <span class="badge">ブラウザ内完結・写真や商品データの外部送信なし</span>
+      <h1 class="mincho">古着・ネットショップ出品 統一フォーマット生成ツール</h1>
+      <p>誇張表現や勝手な推測を入れず、手元で確認できた採寸・状態・注意点だけを誠実な日本語で整形します（未確認の項目は「未確認」と自動明記）。</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h2 style="margin:0;border:none;padding:0;">1. 確認済み事実を入力</h2>
+          <button type="button" class="btn-ghost" id="btn-sample" style="padding:5px 10px;font-size:12px;">見本を入れる</button>
+        </div>
+
+        <div class="field">
+          <label for="f-brand">ブランド・メーカー名</label>
+          <input type="text" id="f-brand" placeholder="例：Ralph Lauren / 不明" />
+        </div>
+        <div class="field">
+          <label for="f-item">アイテム名・特徴</label>
+          <input type="text" id="f-item" placeholder="例：90s ボタンダウンシャツ 長袖" />
+        </div>
+        <div class="field">
+          <label for="f-size">表記サイズ</label>
+          <input type="text" id="f-size" placeholder="例：L（タグ表記）" />
+        </div>
+        <div class="field">
+          <label>平置き実寸（cm）※空欄は「未計測」になります</label>
+          <div class="meas-grid">
+            <input type="text" id="m-sh" placeholder="肩幅" />
+            <input type="text" id="m-ch" placeholder="身幅" />
+            <input type="text" id="m-le" placeholder="着丈" />
+            <input type="text" id="m-sl" placeholder="袖丈" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-cond">状態（確認できた範囲）</label>
+          <select id="f-cond">
+            <option value="目立った汚れやダメージは見当たりません（古着特有の着用感はあります）">目立つ汚れなし（一般的な古着）</option>
+            <option value="全体に使用感・色褪せがあります">使用感・色褪せあり</option>
+            <option value="一部に小さな汚れ・スレがあります（詳細は下記記載）">一部汚れ・スレあり</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-notes">特記事項（シミ・ほつれ・欠品など）</label>
+          <input type="text" id="f-notes" placeholder="例：第3ボタン付近に薄い点シミあり" />
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h2 style="margin:0;border:none;padding:0;">2. 生成された出品文</h2>
+          <button type="button" class="btn-primary" id="btn-copy" style="padding:6px 14px;font-size:12px;">出品文をコピー</button>
+        </div>
+        <textarea id="out-text" class="out-area" readonly></textarea>
+      </section>
+    </div>
+
+    <div class="cta-box">
+      <div>
+        <strong>ショップ独自の定型文・英語併記・CSV一括生成に対応した買い切り版（1,980円税込）</strong><br />
+        お店のトーンや返品・発送ルールに合わせた専用カスタマイズも承ります。
+      </div>
+      <a class="cta-btn" href="https://forms.gle/FMEGciimriWsQ2c8A" target="_blank" rel="noopener">専用カスタマイズを相談する →</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var ids = ["f-brand", "f-item", "f-size", "m-sh", "m-ch", "m-le", "m-sl", "f-cond", "f-notes"];
+
+      function val(id) { return (document.getElementById(id).value || "").trim(); }
+
+      function generate() {
+        var brand = val("f-brand") || "（ブランド未確認）";
+        var item = val("f-item") || "（アイテム名未入力）";
+        var size = val("f-size") || "未確認";
+        var sh = val("m-sh") ? val("m-sh") + "cm" : "未計測";
+        var ch = val("m-ch") ? val("m-ch") + "cm" : "未計測";
+        var le = val("m-le") ? val("m-le") + "cm" : "未計測";
+        var sl = val("m-sl") ? val("m-sl") + "cm" : "未計測";
+        var cond = val("f-cond");
+        var notes = val("f-notes") || "特記すべき大きな欠損は見当たりません。";
+
+        var text = [
+          "【商品名】",
+          brand + " " + item,
+          "",
+          "【サイズ・実寸（平置き）】",
+          "表記サイズ：" + size,
+          "・肩幅：" + sh,
+          "・身幅：" + ch,
+          "・着丈：" + le,
+          "・袖丈：" + sl,
+          "※素人採寸のため、1〜2cm程度の誤差はご容赦ください。",
+          "",
+          "【状態（確認済み事項）】",
+          "・" + cond,
+          "・特記事項：" + notes,
+          "",
+          "【ご注意事項】",
+          "・光の加減やモニター環境により、実物と色味が異なって見える場合がございます。",
+          "・古着・中古品であることをご理解の上、状態・実寸をご確認いただいてからご購入をお願いいたします。"
+        ].join("\n");
+
+        document.getElementById("out-text").value = text;
+      }
+
+      ids.forEach(function (id) {
+        document.getElementById(id).addEventListener("input", generate);
+        document.getElementById(id).addEventListener("change", generate);
+      });
+
+      document.getElementById("btn-sample").addEventListener("click", function () {
+        document.getElementById("f-brand").value = "Ralph Lauren";
+        document.getElementById("f-item").value = "90s オックスフォード ボタンダウンシャツ（サックスブルー）";
+        document.getElementById("f-size").value = "L（タグ表記）";
+        document.getElementById("m-sh").value = "48";
+        document.getElementById("m-ch").value = "59";
+        document.getElementById("m-le").value = "78";
+        document.getElementById("m-sl").value = "62";
+        document.getElementById("f-notes").value = "右袖口にわずかな擦れあり（写真参照）。";
+        generate();
+      });
+
+      document.getElementById("btn-copy").addEventListener("click", function () {
+        var el = document.getElementById("out-text");
+        el.select();
+        navigator.clipboard && navigator.clipboard.writeText(el.value);
+        this.textContent = "コピーしました ✓";
+        var btn = this;
+        setTimeout(function () { btn.textContent = "出品文をコピー"; }, 1800);
+      });
+
+      generate();
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e6e2fde9e3494f819a7044f37e4914b3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
